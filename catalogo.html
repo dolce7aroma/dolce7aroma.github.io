@@ -250,53 +250,89 @@
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 
   /* ══════════════════════════════════════════════════════════════════
-     DOLCE 7 AROMA · TARJETAS DE PERFUME (DISEÑO ELEGANTE Y LIMPIO)
+     DOLCE 7 AROMA · TARJETAS DE PERFUME INTERACTIVAS & DE LUJO
      ══════════════════════════════════════════════════════════════════ */
-  .card{
+  .card, .card-uniform{
     background:#ffffff !important;
     border:1px solid rgba(197,160,89,0.22) !important;
     border-radius:20px !important;
     padding:18px !important;
     box-shadow:0 4px 18px rgba(44,33,53,0.03) !important;
     transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease !important;
-    cursor:pointer;position:relative;overflow:hidden;
+    position:relative;overflow:hidden;
     display:flex;flex-direction:column;gap:12px;box-sizing:border-box;
   }
-  .card:hover{
+  .card:hover, .card-uniform:hover{
     transform:translateY(-5px) !important;
-    border-color:rgba(197,160,89,0.48) !important;
-    box-shadow:0 16px 36px -8px rgba(44,33,53,0.1), 0 0 18px rgba(197,160,89,0.12) !important;
+    border-color:rgba(197,160,89,0.5) !important;
+    box-shadow:0 16px 36px -8px rgba(44,33,53,0.1), 0 0 20px rgba(197,160,89,0.14) !important;
   }
 
-  /* Escenario Limpio de la Botella */
-  .card .img{
+  /* Corona dorada sutil en el borde superior */
+  .card-crown-accent{
+    position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg, transparent 0%, rgba(197,160,89,0.3) 25%, #c5a059 50%, rgba(197,160,89,0.3) 75%, transparent 100%);
+    opacity:0.75;transition:opacity .3s ease;
+  }
+  .card:hover .card-crown-accent, .card-uniform:hover .card-crown-accent{
+    opacity:1;height:2.5px;
+  }
+
+  /* Escenario de la Botella con Overlay Interactivo */
+  .card .img, .card-uniform .image{
     aspect-ratio:4 / 4.6 !important;
     border-radius:14px !important;
     overflow:hidden !important;
     background:radial-gradient(ellipse at 50% 68%, #ffffff 0%, #faf7f2 55%, #f1ebe0 100%) !important;
-    border:1px solid rgba(197,160,89,0.15) !important;
+    border:1px solid rgba(197,160,89,0.16) !important;
     position:relative !important;
     display:flex !important;
     align-items:center !important;
     justify-content:center !important;
     margin:0 !important;
+    cursor:pointer !important;
   }
-  .card .img img{
+  .card .img img, .card-uniform .image img{
     width:100% !important;
     height:100% !important;
     object-fit:contain !important;
-    padding:14px !important;
+    padding:14px 14px 18px !important;
     box-sizing:border-box !important;
     filter:drop-shadow(0 10px 12px rgba(44,33,53,0.12)) !important;
-    transition:transform .5s ease, filter .35s ease !important;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), filter .35s ease !important;
   }
-  .card:hover .img img{
+  .card:hover .img img, .card-uniform:hover .image img{
     transform:scale(1.05) translateY(-3px) !important;
-    filter:drop-shadow(0 16px 18px rgba(44,33,53,0.18)) !important;
+    filter:drop-shadow(0 16px 20px rgba(44,33,53,0.18)) !important;
   }
 
-  /* Insignias de la Botella (Solo etiquetas reales) */
-  .card .badges{
+  /* Overlay flotante "Explorar aroma" en hover */
+  .card-quick-view-overlay{
+    position:absolute;inset:0;
+    display:flex;align-items:flex-end;justify-content:center;
+    padding-bottom:14px;
+    background:linear-gradient(180deg, transparent 60%, rgba(36,24,43,0.15) 100%);
+    opacity:0;transition:opacity .25s ease;
+    pointer-events:none;z-index:3;
+  }
+  .card:hover .card-quick-view-overlay, .card-uniform:hover .card-quick-view-overlay{
+    opacity:1;
+  }
+  .card-quick-view-btn{
+    background:rgba(60,47,71,0.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    color:#ffffff;font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;
+    padding:6px 14px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:6px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.18);
+    transform:translateY(6px);transition:transform .25s ease;
+  }
+  .card:hover .card-quick-view-btn, .card-uniform:hover .card-quick-view-btn{
+    transform:translateY(0);
+  }
+  .card-quick-view-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+
+  /* Insignias Reales */
+  .card .badges, .card-uniform .image .badges{
     position:absolute !important;
     top:10px !important;
     left:10px !important;
@@ -309,7 +345,7 @@
     display:inline-block !important;
     padding:4px 10px !important;
     border-radius:999px !important;
-    font-size:9.5px !important;
+    font-size:9px !important;
     letter-spacing:0.14em !important;
     text-transform:uppercase !important;
     font-weight:700 !important;
@@ -332,7 +368,6 @@
     color:#ffffff !important;
   }
 
-  /* Marca de Género (Discreta y Elegante) */
   .card-gender{
     position:absolute !important;
     top:10px !important;
@@ -358,13 +393,15 @@
     gap:8px;
     flex:1;
   }
+  .card-top-meta{
+    display:flex;align-items:center;justify-content:space-between;
+  }
   .card-insp{
-    font-size:10.5px !important;
+    font-size:10px !important;
     letter-spacing:0.18em !important;
     text-transform:uppercase !important;
     color:var(--gold-dark, #8c6d3d) !important;
     font-weight:600 !important;
-    margin-top:2px !important;
   }
   .card-title{
     font-family:'Cormorant Garamond', Georgia, serif !important;
@@ -374,6 +411,10 @@
     line-height:1.1 !important;
     letter-spacing:-0.01em !important;
     margin:0 !important;
+    cursor:pointer !important;
+  }
+  .card-title:hover{
+    color:var(--gold-dark);
   }
   .card-notes{
     font-size:12px !important;
@@ -389,7 +430,7 @@
     font-weight:600;
   }
 
-  /* Presentaciones Reales (Chips Limpios y Estilizados) */
+  /* Selector Interactivo de Tamaños */
   .card-sizes{
     display:flex !important;
     flex-wrap:wrap !important;
@@ -399,57 +440,131 @@
     margin-top:auto !important;
   }
   .size-chip{
-    padding:4px 9px !important;
+    padding:5px 10px !important;
     border-radius:999px !important;
     background:#faf8f5 !important;
     color:var(--plum) !important;
     font-size:11px !important;
     font-weight:600 !important;
     letter-spacing:0.04em !important;
-    border:1px solid rgba(197,160,89,0.22) !important;
-    transition:all .15s ease !important;
+    border:1px solid rgba(197,160,89,0.25) !important;
+    transition:all .18s ease !important;
+    cursor:pointer !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    gap:4px !important;
+    user-select:none !important;
   }
-  .card:hover .size-chip{
-    border-color:rgba(197,160,89,0.4) !important;
+  .size-chip:hover{
+    border-color:var(--gold) !important;
+    background:#ffffff !important;
+    transform:translateY(-1px) !important;
   }
+  .size-chip.active{
+    background:var(--plum) !important;
+    color:#ffffff !important;
+    border-color:var(--plum) !important;
+    box-shadow:0 3px 10px rgba(60,47,71,0.22) !important;
+  }
+  .size-chip.active .pr{
+    color:#ecd59b !important;
+  }
+  .size-chip .sep{opacity:0.4;font-size:9px}
+  .size-chip .pr{color:var(--gold-dark, #8c6d3d);font-weight:700}
+  .size-chip.disabled{opacity:0.5;cursor:not-allowed;background:#f3f4f6}
 
-  /* Pie de Tarjeta: Precio y Botón Único */
+  /* Pie de Tarjeta: Precio Dinámico y Acciones Duales */
   .card-footer{
     display:flex !important;
     justify-content:space-between !important;
     align-items:center !important;
     padding-top:8px !important;
+    gap:10px !important;
   }
   .card-price{
     display:flex !important;
     flex-direction:column !important;
     line-height:1 !important;
   }
-  .card-price small{
+  .card-price-label{
     font-size:9.5px !important;
-    letter-spacing:0.14em !important;
+    letter-spacing:0.12em !important;
     text-transform:uppercase !important;
     color:var(--plum-700) !important;
     font-weight:500 !important;
+    transition:color .2s;
   }
-  .card-price strong{
+  .card-price-val{
     font-family:'Cormorant Garamond', Georgia, serif !important;
     font-size:24px !important;
     font-weight:700 !important;
     color:var(--plum) !important;
     margin-top:2px !important;
+    transition:transform .18s ease, color .18s ease !important;
+    display:inline-block !important;
   }
+  .card-price-val.price-bump{
+    transform:scale(1.15) !important;
+    color:var(--gold-dark) !important;
+  }
+
+  .card-actions{
+    display:flex !important;
+    align-items:center !important;
+    gap:8px !important;
+  }
+
+  /* Botón de Añadir Rápido a la Bolsa */
+  .card-quick-add{
+    width:36px !important;
+    height:36px !important;
+    border-radius:50% !important;
+    background:#faf8f5 !important;
+    border:1px solid rgba(197,160,89,0.3) !important;
+    color:var(--plum) !important;
+    display:grid !important;
+    place-items:center !important;
+    cursor:pointer !important;
+    transition:all .2s ease !important;
+    position:relative !important;
+    padding:0 !important;
+  }
+  .card-quick-add:hover{
+    background:var(--plum) !important;
+    color:#ffffff !important;
+    border-color:var(--plum) !important;
+    transform:scale(1.06) !important;
+  }
+  .card-quick-add svg{
+    width:15px !important;
+    height:15px !important;
+    stroke:currentColor !important;
+    fill:none !important;
+    stroke-width:2 !important;
+    transition:all .2s ease !important;
+  }
+  .card-quick-add .check-icon{display:none}
+  .card-quick-add.added{
+    background:#10b981 !important;
+    color:#ffffff !important;
+    border-color:#10b981 !important;
+    transform:scale(1.1) !important;
+  }
+  .card-quick-add.added .bag-icon{display:none}
+  .card-quick-add.added .check-icon{display:block}
+
+  /* Botón Principal Ver Detalle */
   .card-btn{
     display:inline-flex !important;
     align-items:center !important;
     gap:8px !important;
-    padding:10px 16px !important;
+    padding:9px 15px !important;
     background:var(--plum) !important;
     color:var(--ivory) !important;
     border-radius:999px !important;
     border:none !important;
     font-size:10.5px !important;
-    letter-spacing:0.2em !important;
+    letter-spacing:0.18em !important;
     text-transform:uppercase !important;
     font-weight:600 !important;
     cursor:pointer !important;
@@ -462,8 +577,8 @@
     box-shadow:0 4px 14px rgba(168,137,90,0.3) !important;
   }
   .card-btn .arr{
-    width:20px !important;
-    height:20px !important;
+    width:18px !important;
+    height:18px !important;
     border-radius:50% !important;
     background:rgba(255,255,255,0.18) !important;
     display:grid !important;
@@ -475,8 +590,8 @@
     color:var(--gold) !important;
   }
   .card-btn svg{
-    width:10px !important;
-    height:10px !important;
+    width:9px !important;
+    height:9px !important;
     stroke:currentColor !important;
     fill:none !important;
     stroke-width:2 !important;
@@ -1014,44 +1129,68 @@ function renderCards(){
   $('#grid').innerHTML = list.map(p => {
     const sizesAll = (p.sizes||[]).slice().sort((a,b)=>a.ml-b.ml);
     const inStock = sizesAll.filter(s=>s.stock>0 && s.price);
+    const defaultSize = inStock.find(s=>s.ml===50) || inStock[0] || sizesAll[0] || { ml: 50, price: 45 };
     const allBase = [...(p.notes_top||[]), ...(p.notes_heart||[])].slice(0,3).join(', ');
-    const minPrice = inStock.length ? Math.min(...inStock.map(s=>s.price)) : 20;
     const photo = window.DA.resolvePhoto(p);
     const genderLabel = (p.gender || '').toUpperCase();
 
     return `
-      <article class="card" data-detail="${p.id}">
-        <!-- Escenario de la Botella -->
-        <div class="img">
+      <article class="card" data-id="${p.id}" data-selected-ml="${defaultSize.ml}">
+        <div class="card-crown-accent"></div>
+
+        <!-- Escenario Interactivo de la Botella -->
+        <div class="img" data-open-detail="${p.id}">
           <div class="badges">
             ${p.tag ? `<span class="card-badge b-${p.tag}">${TAG_LABEL[p.tag]||p.tag}</span>`:''}
             ${!inStock.length ? '<span class="card-badge b-agotado">Sin stock</span>':''}
           </div>
           ${genderLabel ? `<span class="card-gender">${genderLabel}</span>` : ''}
           <img src="${photo}" alt="${p.name}" onerror="this.src='assets/perfume-110ml.jpg'" loading="lazy" />
+          <div class="card-quick-view-overlay">
+            <span class="card-quick-view-btn">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
+              Explorar aroma
+            </span>
+          </div>
         </div>
 
-        <!-- Cuerpo de Información de la Fragancia -->
+        <!-- Cuerpo de Información -->
         <div class="card-body">
-          <div class="card-insp">Inspiración: <strong>${p.inspiration || 'Atelier'}</strong></div>
-          <h3 class="card-title">${p.name}</h3>
+          <div class="card-top-meta">
+            <span class="card-insp">✦ INSPIRADO EN ${(p.inspiration || 'ATELIER').toUpperCase()}</span>
+          </div>
+          <h3 class="card-title" data-open-detail="${p.id}">${p.name}</h3>
           <p class="card-notes"><b>${FAMILY_LABEL[p.family]||p.family||''}.</b> ${allBase || (p.description||'').slice(0,75)}</p>
 
-          <!-- Presentaciones Reales Disponibles -->
-          <div class="card-sizes">
-            ${inStock.length ? inStock.map(s=>`<span class="size-chip">${s.ml} ml · S/${s.price}</span>`).join('') : '<span class="size-chip" style="opacity:.6">Sin stock</span>'}
+          <!-- Selector Interactivo de Tamaños -->
+          <div class="card-sizes" role="group" aria-label="Selecciona un tamaño">
+            ${inStock.length ? inStock.map(s => `
+              <button type="button" class="size-chip ${s.ml === defaultSize.ml ? 'active' : ''}" data-ml="${s.ml}" data-price="${s.price}" title="${s.ml} ml a S/${s.price}">
+                <span class="ml">${s.ml} ml</span>
+                <span class="sep">·</span>
+                <span class="pr">S/${s.price}</span>
+              </button>
+            `).join('') : '<span class="size-chip disabled">Sin stock disponible</span>'}
           </div>
 
-          <!-- Pie: Precio y Botón Ver Detalle -->
+          <!-- Pie: Precio Dinámico y Acciones Duales -->
           <div class="card-footer">
             <div class="card-price">
-              <small>Desde</small>
-              <strong>S/ ${minPrice}</strong>
+              <small class="card-price-label">Frasco ${defaultSize.ml} ml</small>
+              <strong class="card-price-val">S/ ${defaultSize.price}</strong>
             </div>
-            <button class="card-btn" type="button" data-detail="${p.id}">
-              <span>Ver detalle</span>
-              <span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </button>
+            <div class="card-actions">
+              ${inStock.length ? `
+                <button type="button" class="card-quick-add" title="Añadir tamaño seleccionado a la bolsa" aria-label="Añadir a la bolsa">
+                  <svg viewBox="0 0 24 24" class="bag-icon"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                  <svg viewBox="0 0 24 24" class="check-icon"><path d="M5 13l4 4L19 7"/></svg>
+                </button>
+              ` : ''}
+              <button class="card-btn" type="button" data-open-detail="${p.id}">
+                <span>Ver detalle</span>
+                <span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </div>
           </div>
         </div>
       </article>
@@ -1173,16 +1312,54 @@ function wire(){
   wire();
   syncFacetUI();
   renderCards();
-  // Delegación: click en cualquier card o botón "Ver detalle" abre el modal
+  // Delegación interactiva: selector de tamaño, agregado rápido y apertura de detalle
   document.getElementById('grid').addEventListener('click', e => {
-    const direct = e.target.closest('[data-detail]');
-    if(direct){ window.DA.openDetail(direct.dataset.detail); return; }
     const card = e.target.closest('.card');
-    if(card){
-      const list = filtered();
-      const i = [...document.querySelectorAll('#grid .card')].indexOf(card);
-      const id = list[i]?.id;
-      if(id) window.DA.openDetail(id);
+    if(!card) return;
+    const id = card.dataset.id;
+
+    // 1. Selector interactivo de tamaño
+    const sizeChip = e.target.closest('.size-chip');
+    if(sizeChip && !sizeChip.classList.contains('disabled')){
+      e.preventDefault();
+      e.stopPropagation();
+      const ml = sizeChip.dataset.ml;
+      const price = sizeChip.dataset.price;
+      card.querySelectorAll('.size-chip').forEach(c => c.classList.remove('active'));
+      sizeChip.classList.add('active');
+      card.dataset.selectedMl = ml;
+      const labelEl = card.querySelector('.card-price-label');
+      const valEl = card.querySelector('.card-price-val');
+      if(labelEl) labelEl.textContent = 'Frasco ' + ml + ' ml';
+      if(valEl){
+        valEl.textContent = 'S/ ' + price;
+        valEl.classList.remove('price-bump');
+        void valEl.offsetWidth;
+        valEl.classList.add('price-bump');
+      }
+      return;
+    }
+
+    // 2. Botón de añadir rápido a la bolsa
+    const quickAdd = e.target.closest('.card-quick-add');
+    if(quickAdd){
+      e.preventDefault();
+      e.stopPropagation();
+      const ml = parseInt(card.dataset.selectedMl, 10) || 50;
+      if(window.DA && window.DA.addToCart){
+        window.DA.addToCart({ id, ml, qty: 1 });
+        quickAdd.classList.add('added');
+        setTimeout(() => quickAdd.classList.remove('added'), 1400);
+      }
+      return;
+    }
+
+    // 3. Ver detalle o click en foto/tarjeta
+    const openTrigger = e.target.closest('[data-open-detail], .card-btn, .img, .card-title');
+    if(openTrigger || card){
+      e.preventDefault();
+      const ml = parseInt(card.dataset.selectedMl, 10) || null;
+      if(id && window.DA && window.DA.openDetail) window.DA.openDetail(id, ml);
     }
   });
 })();
