@@ -383,30 +383,30 @@
   .product-meta .prices .pblock + .pblock{padding-left:22px;border-left:1px solid rgba(60,47,71,0.14)}
 
   /* ══════════════════════════════════════════════════════════════════
-     DOLCE 7 AROMA · TARJETAS UNIFORMES DE LUJO (PORTADA & CARRUSELES)
+     DOLCE 7 AROMA · TARJETAS DE PERFUME (PORTADA Y CARRUSELES)
      ══════════════════════════════════════════════════════════════════ */
   .card-uniform{
     background:#ffffff !important;
-    border:1px solid rgba(197,160,89,0.28) !important;
-    border-radius:22px !important;
-    padding:18px 18px 22px !important;
-    box-shadow:0 4px 20px -2px rgba(44,33,53,0.04), 0 1px 3px rgba(0,0,0,0.02) !important;
-    transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, border-color .4s ease !important;
+    border:1px solid rgba(197,160,89,0.22) !important;
+    border-radius:20px !important;
+    padding:18px !important;
+    box-shadow:0 4px 18px rgba(44,33,53,0.03) !important;
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease !important;
     cursor:pointer;position:relative;overflow:hidden;
-    display:flex;flex-direction:column;gap:14px;box-sizing:border-box;
+    display:flex;flex-direction:column;gap:12px;box-sizing:border-box;
   }
   .card-uniform:hover{
-    transform:translateY(-6px) !important;
-    border-color:rgba(197,160,89,0.6) !important;
-    box-shadow:0 22px 45px -10px rgba(44,33,53,0.12), 0 0 26px rgba(197,160,89,0.18) !important;
+    transform:translateY(-5px) !important;
+    border-color:rgba(197,160,89,0.48) !important;
+    box-shadow:0 16px 36px -8px rgba(44,33,53,0.1), 0 0 18px rgba(197,160,89,0.12) !important;
   }
 
   .card-uniform .image{
-    aspect-ratio:4 / 4.7 !important;
-    border-radius:16px !important;
+    aspect-ratio:4 / 4.6 !important;
+    border-radius:14px !important;
     overflow:hidden !important;
-    background:radial-gradient(ellipse at 50% 68%, #ffffff 0%, #fbf8f3 45%, #eee5d6 100%) !important;
-    border:1px solid rgba(197,160,89,0.18) !important;
+    background:radial-gradient(ellipse at 50% 68%, #ffffff 0%, #faf7f2 55%, #f1ebe0 100%) !important;
+    border:1px solid rgba(197,160,89,0.15) !important;
     position:relative !important;
     display:flex !important;
     align-items:center !important;
@@ -417,273 +417,196 @@
     width:100% !important;
     height:100% !important;
     object-fit:contain !important;
-    padding:12px 16px 26px !important;
+    padding:14px !important;
     box-sizing:border-box !important;
-    filter:drop-shadow(0 12px 14px rgba(44,33,53,0.14)) !important;
-    transition:transform .6s cubic-bezier(.16,1,.3,1), filter .4s ease !important;
+    filter:drop-shadow(0 10px 12px rgba(44,33,53,0.12)) !important;
+    transition:transform .5s ease, filter .35s ease !important;
   }
   .card-uniform:hover .image img{
-    transform:scale(1.06) translateY(-4px) !important;
-    filter:drop-shadow(0 18px 22px rgba(44,33,53,0.22)) !important;
+    transform:scale(1.05) translateY(-3px) !important;
+    filter:drop-shadow(0 16px 18px rgba(44,33,53,0.18)) !important;
   }
 
-  /* Insignias de Lujo */
   .card-uniform .image .badges{
     position:absolute !important;
-    top:12px !important;
-    left:12px !important;
+    top:10px !important;
+    left:10px !important;
     display:flex !important;
     flex-direction:column !important;
-    gap:6px !important;
-    z-index:3 !important;
-  }
-  .da-lux-badge{
-    display:inline-flex !important;
-    align-items:center !important;
     gap:5px !important;
-    padding:5px 12px !important;
-    border-radius:999px !important;
-    font-size:9px !important;
-    letter-spacing:0.16em !important;
-    text-transform:uppercase !important;
-    font-weight:800 !important;
-    box-shadow:0 4px 12px rgba(0,0,0,0.08) !important;
-    border:1px solid transparent !important;
-  }
-  .da-lux-badge.is-best{
-    background:linear-gradient(135deg, #d4af37 0%, #fae69e 50%, #b8860b 100%) !important;
-    color:#171109 !important;
-    box-shadow:0 4px 14px rgba(184,134,11,0.3) !important;
-    border-color:rgba(255,255,255,0.4) !important;
-  }
-  .da-lux-badge.is-new{
-    background:linear-gradient(135deg, #3c2f47 0%, #543f65 100%) !important;
-    color:#ffffff !important;
-    border-color:rgba(197,160,89,0.5) !important;
-  }
-  .da-lux-badge.is-featured{
-    background:#ffffff !important;
-    color:#a8895a !important;
-    border-color:rgba(197,160,89,0.6) !important;
-  }
-  .da-lux-badge.is-soldout{
-    background:#991b1b !important;
-    color:#ffffff !important;
-  }
-
-  .da-gender-capsule{
-    position:absolute !important;
-    top:12px !important;
-    right:12px !important;
-    background:rgba(255,255,255,0.9) !important;
-    backdrop-filter:blur(8px) !important;
-    -webkit-backdrop-filter:blur(8px) !important;
-    border:1px solid rgba(197,160,89,0.35) !important;
-    color:var(--plum) !important;
-    font-size:9px !important;
-    font-weight:800 !important;
-    letter-spacing:0.22em !important;
-    text-transform:uppercase !important;
-    padding:4px 11px !important;
-    border-radius:999px !important;
-    z-index:3 !important;
-    box-shadow:0 2px 8px rgba(0,0,0,0.04) !important;
-  }
-
-  .da-stage-foot-ribbon{
-    position:absolute !important;
-    bottom:0 !important;
-    left:0 !important;
-    right:0 !important;
-    background:linear-gradient(180deg, rgba(238,229,214,0) 0%, rgba(238,229,214,0.92) 35%, #eee5d6 100%) !important;
-    padding:10px 8px 6px !important;
-    text-align:center !important;
-    font-size:8.5px !important;
-    letter-spacing:0.2em !important;
-    font-weight:700 !important;
-    color:var(--plum-700) !important;
-    text-transform:uppercase !important;
-    display:flex !important;
-    justify-content:center !important;
-    align-items:center !important;
-    gap:6px !important;
     z-index:2 !important;
   }
-  .da-stage-foot-ribbon .sep{
-    color:var(--gold);
-    font-weight:900;
+  .card-badge{
+    display:inline-block !important;
+    padding:4px 10px !important;
+    border-radius:999px !important;
+    font-size:9.5px !important;
+    letter-spacing:0.14em !important;
+    text-transform:uppercase !important;
+    font-weight:700 !important;
+  }
+  .card-badge.b-mas-vendido{
+    background:linear-gradient(135deg, #d4af37 0%, #b8860b 100%) !important;
+    color:#ffffff !important;
+    box-shadow:0 2px 8px rgba(184,134,11,0.25) !important;
+  }
+  .card-badge.b-nuevo{
+    background:var(--plum) !important;
+    color:#ffffff !important;
+  }
+  .card-badge.b-edicion-limitada{
+    background:#7a5a3a !important;
+    color:#ffffff !important;
+  }
+  .card-badge.b-agotado{
+    background:#a04848 !important;
+    color:#ffffff !important;
   }
 
-  .da-card-info{
+  .card-gender{
+    position:absolute !important;
+    top:10px !important;
+    right:10px !important;
+    background:rgba(255,255,255,0.92) !important;
+    backdrop-filter:blur(6px) !important;
+    -webkit-backdrop-filter:blur(6px) !important;
+    border:1px solid rgba(197,160,89,0.25) !important;
+    color:var(--plum) !important;
+    font-size:9px !important;
+    font-weight:700 !important;
+    letter-spacing:0.18em !important;
+    text-transform:uppercase !important;
+    padding:4px 9px !important;
+    border-radius:999px !important;
+    z-index:2 !important;
+  }
+
+  .card-body{
     display:flex;
     flex-direction:column;
-    gap:10px;
+    gap:8px;
     flex:1;
   }
-  .da-brand-badge-wrap{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    font-size:10px;
-    letter-spacing:0.22em;
-    text-transform:uppercase;
-    color:var(--gold-dark, #8c6d3d);
-    font-weight:700;
+  .card-insp{
+    font-size:10.5px !important;
+    letter-spacing:0.18em !important;
+    text-transform:uppercase !important;
+    color:var(--gold-dark, #8c6d3d) !important;
+    font-weight:600 !important;
+    margin-top:2px !important;
   }
-  .da-brand-badge-wrap .spark{
-    color:var(--gold);
-    font-size:11px;
-  }
-  .da-perfume-name{
+  .card-title{
     font-family:'Cormorant Garamond', Georgia, serif !important;
-    font-size:26px !important;
+    font-size:24px !important;
     font-weight:600 !important;
     color:var(--plum) !important;
-    line-height:1.05 !important;
-    letter-spacing:-0.015em !important;
+    line-height:1.1 !important;
+    letter-spacing:-0.01em !important;
     margin:0 !important;
   }
-  .da-olfactory-desc{
-    font-size:12.5px !important;
+  .card-notes{
+    font-size:12px !important;
     color:var(--plum-700) !important;
     line-height:1.5 !important;
     margin:0 !important;
   }
-  .da-olfactory-desc b{
+  .card-notes b{
     font-family:'Cormorant Garamond', Georgia, serif;
     font-style:italic;
-    font-size:14.5px;
+    font-size:13.5px;
     color:var(--plum);
     font-weight:600;
   }
 
-  .da-sizes-row{
-    display:grid !important;
-    grid-template-columns:repeat(3, 1fr) !important;
+  .card-sizes{
+    display:flex !important;
+    flex-wrap:wrap !important;
     gap:6px !important;
-    margin:6px 0 2px !important;
+    padding-top:10px !important;
+    border-top:1px solid rgba(197,160,89,0.18) !important;
+    margin-top:auto !important;
   }
-  .da-size-pill{
-    background:#faf8f5 !important;
-    border:1px solid rgba(197,160,89,0.22) !important;
-    border-radius:10px !important;
-    padding:6px 4px !important;
-    text-align:center !important;
-    position:relative !important;
-    transition:all .2s ease !important;
-  }
-  .da-size-pill:hover{
-    border-color:var(--gold) !important;
-    background:#ffffff !important;
-    transform:translateY(-2px) !important;
-  }
-  .da-size-pill .ml{
-    font-size:11px !important;
-    font-weight:700 !important;
-    color:var(--plum) !important;
-    display:block !important;
-    line-height:1.1 !important;
-  }
-  .da-size-pill .pr{
-    font-size:11px !important;
-    color:var(--gold-dark, #8c6d3d) !important;
-    font-weight:700 !important;
-    display:block !important;
-    margin-top:2px !important;
-  }
-  .da-size-pill .tag-pop{
-    position:absolute !important;
-    top:-7px !important;
-    left:50% !important;
-    transform:translateX(-50%) !important;
-    font-size:7.5px !important;
-    letter-spacing:0.1em !important;
-    text-transform:uppercase !important;
-    background:linear-gradient(135deg, #d4af37, #b8860b) !important;
-    color:#171109 !important;
-    font-weight:800 !important;
-    padding:1px 6px !important;
+  .size-chip{
+    padding:4px 9px !important;
     border-radius:999px !important;
-    white-space:nowrap !important;
-    box-shadow:0 2px 6px rgba(184,134,11,0.25) !important;
+    background:#faf8f5 !important;
+    color:var(--plum) !important;
+    font-size:11px !important;
+    font-weight:600 !important;
+    letter-spacing:0.04em !important;
+    border:1px solid rgba(197,160,89,0.22) !important;
+    transition:all .15s ease !important;
   }
-  .da-size-pill.is-best-val .tag-pop{
-    background:var(--plum) !important;
-    color:#ffffff !important;
-    box-shadow:0 2px 6px rgba(60,47,71,0.25) !important;
+  .card-uniform:hover .size-chip{
+    border-color:rgba(197,160,89,0.4) !important;
   }
 
-  .da-card-foot-lux{
+  .card-footer{
     display:flex !important;
     justify-content:space-between !important;
     align-items:center !important;
-    padding-top:14px !important;
-    border-top:1px solid rgba(197,160,89,0.2) !important;
-    margin-top:auto !important;
-    gap:10px !important;
+    padding-top:8px !important;
   }
-  .da-price-cluster{
+  .card-price{
     display:flex !important;
     flex-direction:column !important;
+    line-height:1 !important;
   }
-  .da-price-from{
-    font-size:10px !important;
+  .card-price small{
+    font-size:9.5px !important;
     letter-spacing:0.14em !important;
     text-transform:uppercase !important;
     color:var(--plum-700) !important;
     font-weight:500 !important;
-    line-height:1 !important;
   }
-  .da-price-num{
+  .card-price strong{
     font-family:'Cormorant Garamond', Georgia, serif !important;
-    font-size:27px !important;
+    font-size:24px !important;
     font-weight:700 !important;
     color:var(--plum) !important;
-    line-height:1 !important;
     margin-top:2px !important;
   }
-  .da-btn-discover{
+  .card-btn{
     display:inline-flex !important;
     align-items:center !important;
     gap:8px !important;
-    padding:10px 18px !important;
+    padding:10px 16px !important;
     background:var(--plum) !important;
-    color:#ffffff !important;
+    color:var(--ivory) !important;
     border-radius:999px !important;
     border:none !important;
-    font-size:11px !important;
+    font-size:10.5px !important;
     letter-spacing:0.2em !important;
     text-transform:uppercase !important;
     font-weight:600 !important;
     cursor:pointer !important;
-    transition:all .3s ease !important;
-    box-shadow:0 4px 14px rgba(60,47,71,0.2) !important;
+    transition:all .25s ease !important;
+    box-shadow:0 3px 10px rgba(60,47,71,0.18) !important;
   }
-  .da-btn-discover:hover{
-    background:linear-gradient(135deg, #c5a059 0%, #a8895a 100%) !important;
-    color:#171109 !important;
-    box-shadow:0 6px 18px rgba(168,137,90,0.35) !important;
-    transform:translateX(2px) !important;
+  .card-btn:hover{
+    background:var(--gold) !important;
+    color:var(--ink) !important;
+    box-shadow:0 4px 14px rgba(168,137,90,0.3) !important;
   }
-  .da-btn-discover .arr{
-    width:22px !important;
-    height:22px !important;
+  .card-btn .arr{
+    width:20px !important;
+    height:20px !important;
     border-radius:50% !important;
-    background:rgba(255,255,255,0.2) !important;
+    background:rgba(255,255,255,0.18) !important;
     display:grid !important;
     place-items:center !important;
     transition:all .2s ease !important;
   }
-  .da-btn-discover:hover .arr{
-    background:#171109 !important;
-    color:#ffffff !important;
+  .card-btn:hover .arr{
+    background:var(--ink) !important;
+    color:var(--gold) !important;
   }
-  .da-btn-discover svg{
+  .card-btn svg{
     width:10px !important;
     height:10px !important;
     stroke:currentColor !important;
     fill:none !important;
-    stroke-width:2.2 !important;
+    stroke-width:2 !important;
   }
 
   .product-features{
@@ -2248,69 +2171,39 @@
     const allBase = [...(p.notes_top||[]), ...(p.notes_heart||[])].slice(0,3).join(', ');
     const minPrice = inStock.length ? Math.min(...inStock.map(s=>s.price)) : 20;
     const photo = window.DA.resolvePhoto(p);
-    const genderLabel = (p.gender || 'unisex').toUpperCase();
-
-    let badgeHtml = '';
-    if (p.tag === 'mas-vendido') {
-      badgeHtml = '<span class="da-lux-badge is-best">★ Más Vendido</span>';
-    } else if (p.tag === 'nuevo') {
-      badgeHtml = '<span class="da-lux-badge is-new">✦ Nuevo</span>';
-    } else if (p.featured) {
-      badgeHtml = '<span class="da-lux-badge is-featured">★ Icono Atelier</span>';
-    } else if (!inStock.length) {
-      badgeHtml = '<span class="da-lux-badge is-soldout">Agotado</span>';
-    }
+    const genderLabel = (p.gender || '').toUpperCase();
 
     return `
       <article class="product card-uniform" data-perfume-id="${p.id}" data-detail="${p.id}">
         <!-- Escenario de la Botella -->
         <div class="image">
           <div class="badges">
-            ${badgeHtml}
+            ${p.tag ? `<span class="card-badge b-${p.tag}">${TAG_LABEL_HOME[p.tag]||p.tag}</span>`:''}
+            ${!inStock.length ? '<span class="card-badge b-agotado">Sin stock</span>':''}
           </div>
-          <span class="da-gender-capsule">${genderLabel}</span>
+          ${genderLabel ? `<span class="card-gender">${genderLabel}</span>` : ''}
           <img src="${photo}" alt="${p.name}" onerror="this.src='assets/perfume-110ml.jpg'" loading="lazy" />
-          <div class="da-stage-foot-ribbon">
-            <span>Eau de Parfum</span>
-            <span class="sep">·</span>
-            <span>33% Esencia</span>
-            <span class="sep">·</span>
-            <span>8-12h</span>
-          </div>
         </div>
 
-        <!-- Cuerpo de Información de Lujo -->
-        <div class="da-card-info">
-          <div class="da-brand-badge-wrap">
-            <span class="spark">✦</span>
-            <span>INSPIRADO EN ${(p.inspiration || 'ATELIER').toUpperCase()}</span>
+        <!-- Cuerpo de Información de la Fragancia -->
+        <div class="card-body">
+          <div class="card-insp">Inspiración: <strong>${p.inspiration || 'Atelier'}</strong></div>
+          <h3 class="card-title">${p.name}</h3>
+          <p class="card-notes"><b>${FAMILY_LABEL_HOME[p.family]||''}.</b> ${allBase || (p.description||'').slice(0,75)}</p>
+
+          <!-- Presentaciones Reales Disponibles -->
+          <div class="card-sizes">
+            ${inStock.length ? inStock.map(s=>`<span class="size-chip">${s.ml} ml · S/${s.price}</span>`).join('') : '<span class="size-chip" style="opacity:.6">Sin stock</span>'}
           </div>
 
-          <h3 class="name da-perfume-name">${p.name}</h3>
-
-          <p class="notes da-olfactory-desc">
-            <b>${FAMILY_LABEL_HOME[p.family]||''}.</b> ${allBase || (p.description||'').slice(0,75)}
-          </p>
-
-          <!-- Selector de Presentaciones Oficiales -->
-          <div class="da-sizes-row">
-            ${inStock.length ? inStock.map(s => `
-              <div class="da-size-pill ${s.ml===50?'is-fav':(s.ml===110?'is-best-val':'')}">
-                ${s.ml===50 ? '<span class="tag-pop">Favorito</span>' : (s.ml===110 ? '<span class="tag-pop">Mejor Valor</span>' : '')}
-                <span class="ml">${s.ml} ml</span>
-                <span class="pr">S/ ${s.price}</span>
-              </div>
-            `).join('') : '<div class="da-size-pill" style="grid-column:1/-1;opacity:.6;font-style:italic">Consultar stock</div>'}
-          </div>
-
-          <!-- Pie: Precio y Descubrir -->
-          <div class="da-card-foot-lux">
-            <div class="da-price-cluster">
-              <span class="da-price-from">Desde</span>
-              <span class="da-price-num">S/ ${minPrice}</span>
+          <!-- Pie: Precio y Botón Ver Detalle -->
+          <div class="card-footer">
+            <div class="card-price">
+              <small>Desde</small>
+              <strong>S/ ${minPrice}</strong>
             </div>
-            <button class="da-btn-discover" type="button" data-detail="${p.id}">
-              <span>Descubrir</span>
+            <button class="card-btn" type="button" data-detail="${p.id}">
+              <span>Ver detalle</span>
               <span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </button>
           </div>
