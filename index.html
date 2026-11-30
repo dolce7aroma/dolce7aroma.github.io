@@ -573,20 +573,19 @@
     margin-top:auto !important;
   }
   .size-chip{
-    padding:5px 10px !important;
+    padding:6px 14px !important;
     border-radius:999px !important;
     background:#faf8f5 !important;
     color:var(--plum) !important;
-    font-size:11px !important;
+    font-size:11.5px !important;
     font-weight:600 !important;
     letter-spacing:0.04em !important;
-    border:1px solid rgba(197,160,89,0.25) !important;
-    transition:all .18s ease !important;
+    border:1px solid rgba(197,160,89,0.3) !important;
+    transition:all .2s ease !important;
     cursor:pointer !important;
     display:inline-flex !important;
     align-items:center !important;
-    gap:4px !important;
-    user-select:none !important;
+    justify-content:center !important;
   }
   .size-chip:hover{
     border-color:var(--gold) !important;
@@ -804,11 +803,37 @@
   }
   .ofertas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
   .oferta-card{
-    background:#ffffff;border-radius:22px;padding:40px 38px 36px;
-    border:1px solid rgba(36,24,43,0.08);
-    box-shadow:var(--shadow-sm);
+    background:#ffffff;border-radius:24px;padding:42px 36px 36px;
+    border:1px solid rgba(197,160,89,0.26);
+    box-shadow:0 8px 24px rgba(44,33,53,0.04);
     display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden;
-    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s;min-height:480px;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, border-color .4s;
+    min-height:500px;
+  }
+  .oferta-card::before{
+    content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+    transform:skewX(-22deg);pointer-events:none;
+    transition:left .75s cubic-bezier(.2,.8,.2,1);
+  }
+  .oferta-card:hover::before{
+    left:150%;
+  }
+  .oferta-card-crown{
+    position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg, transparent 0%, rgba(197,160,89,0.3) 20%, #c5a059 50%, rgba(197,160,89,0.3) 80%, transparent 100%);
+  }
+  .oferta-card:hover{
+    transform:translateY(-8px) scale(1.01) !important;
+    border-color:rgba(197,160,89,0.65) !important;
+    box-shadow:0 22px 48px -12px rgba(44,33,53,0.14), 0 0 24px rgba(197,160,89,0.18) !important;
+  }
+  .oferta-card:hover .oferta-cta{
+    background:var(--gold);color:#1c1022;transform:translateX(4px);
+    box-shadow:0 6px 18px rgba(197,160,89,0.35);
+  }
+  .oferta-card:hover .oferta-cta svg{
+    transform:translateX(4px);
   }
   .oferta-card:hover{
     transform:translateY(-6px);
@@ -850,7 +875,77 @@
   .oferta-cta:hover svg{transform:translateX(4px)}
 
   /* ───────── Notas olfativas ───────── */
-  .notas{background:var(--ivory)}
+  .notas{
+    position:relative;
+    background:linear-gradient(180deg, rgba(250,248,245,0.92) 0%, rgba(246,242,236,0.85) 50%, rgba(250,248,245,0.95) 100%),
+               url('assets/nature-harmony-bg.jpg') center/cover no-repeat;
+    overflow:hidden;
+  }
+  .notas::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.45) 0%, transparent 75%);
+    pointer-events:none;
+  }
+  .notas-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;z-index:2;
+  }
+  .nota{
+    background:#ffffff;border-radius:20px;overflow:hidden;
+    border:1px solid rgba(197,160,89,0.25);
+    box-shadow:0 6px 20px rgba(44,33,53,0.05);
+    display:flex;flex-direction:column;text-decoration:none;
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .nota:hover{
+    transform:translateY(-7px);
+    border-color:rgba(197,160,89,0.6);
+    box-shadow:0 18px 36px -8px rgba(44,33,53,0.12), 0 0 20px rgba(197,160,89,0.18);
+  }
+  .nota-media{
+    position:relative;aspect-ratio:4/3;overflow:hidden;background:#f3ece2;
+  }
+  .nota-media img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .nota:hover .nota-media img{
+    transform:scale(1.08);
+  }
+  .nota-pill{
+    position:absolute;bottom:12px;left:12px;
+    background:rgba(36,24,43,0.82);backdrop-filter:blur(6px);
+    color:#e5c792;font-size:10px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,0.25);
+  }
+  .nota-body{
+    padding:22px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1;
+  }
+  .nota-name{
+    font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--plum);margin:0;
+  }
+  .nota-list{
+    font-size:13px;line-height:1.55;color:var(--muted);margin:0;flex:1;
+  }
+  .nota-foot{
+    display:flex;justify-content:space-between;align-items:center;padding-top:12px;
+    border-top:1px solid rgba(197,160,89,0.18);margin-top:auto;
+  }
+  .nota-count{
+    font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-dark, #8c6d3d);font-weight:600;
+  }
+  .nota-link{
+    font-size:12px;font-weight:600;color:var(--plum);display:inline-flex;align-items:center;gap:4px;
+    transition:transform .2s ease;
+  }
+  .nota:hover .nota-link{
+    transform:translateX(3px);color:var(--gold);
+  }
+  @media(max-width:992px){
+    .notas-grid{grid-template-columns:repeat(2,1fr);gap:18px}
+  }
+  @media(max-width:600px){
+    .notas-grid{grid-template-columns:1fr;gap:16px}
+  }
   .notas-grid{
     display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
     border:none;padding:10px 0;
@@ -1382,6 +1477,25 @@
     color:#ded4e6;
     margin:0;
   }
+  .bn-brand-head{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:2px;
+  }
+  .bn-brand-logo{
+    height:36px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.45));
+  }
+  .bn-curiosity-row{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:2px;
+  }
+  .bn-curiosity-pill{
+    font-size:12.5px;padding:7px 16px;border-radius:999px;
+    background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);
+    color:#f6f2ec;display:inline-flex;align-items:center;gap:7px;
+    backdrop-filter:blur(4px);transition:border-color .2s ease;
+  }
+  .bn-curiosity-pill.is-highlight{
+    background:rgba(168,137,90,0.22);border-color:#dfbe82;color:#ffffff;
+  }
+  .bn-star{color:#e5c792;font-size:11px}
   .bn-packs-row{
     display:flex;
     flex-wrap:wrap;
@@ -1762,19 +1876,21 @@
     <img src="assets/banner-navidad.jpg" alt="Especial Navidad Dolce 7 Aroma" class="bn-bg-img" loading="lazy" />
     <div class="bn-overlay"></div>
     <div class="bn-content">
-      <span class="bn-badge">🎄 EDICIÓN ESPECIAL NAVIDAD 2026</span>
-      <h2 class="bn-title">Feliz Navidad <em>Dolce 7 Aroma</em></h2>
+      <div class="bn-brand-head">
+        <img src="assets/logo-navidad-dolce7aroma.png" alt="Dolce 7 Aroma" class="bn-brand-logo" />
+        <span class="bn-badge">🎄 EDICIÓN ESPECIAL NAVIDAD 2026</span>
+      </div>
+      <h2 class="bn-title">Regala Alta Perfumería <em>en esta Navidad</em></h2>
       <p class="bn-desc">
-        Packs exclusivos de <b>Navidad</b> con bolsa de regalo boutique de cortesía, atomizador de cortesía y delivery gratis en Lima.
+        Descubre nuestros <b>descuentos exclusivos desde el 15% en packs para regalar</b> y promociones especiales en tu segunda y tercera fragancia. Cada estuche de regalo incluye <b>bolsa boutique de cortesía</b>, atomizador recargable para viaje y delivery gratis en Lima.
       </p>
-      <div class="bn-packs-row">
-        <span class="bn-pack-pill">Dúo Esencial 50ml <b>S/ 100</b></span>
-        <span class="bn-pack-pill">Combo Mixto <b>S/ 130</b></span>
-        <span class="bn-pack-pill is-highlight">Dúo Premium 110ml <b>S/ 150</b></span>
-        <span class="bn-pack-pill">Trío Premium 110ml <b>S/ 225</b></span>
+      <div class="bn-curiosity-row">
+        <span class="bn-curiosity-pill"><span class="bn-star">✦</span> Descuentos escalonados en 2do y 3er perfume</span>
+        <span class="bn-curiosity-pill is-highlight"><span class="bn-star">✦</span> Hasta 50% de ahorro directo en packs</span>
+        <span class="bn-curiosity-pill"><span class="bn-star">✦</span> Presentación de lujo lista para obsequiar</span>
       </div>
       <div class="bn-cta-btn">
-        Ver Packs y Guía de Regalos
+        Descubrir packs y precios especiales
         <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </div>
     </div>
@@ -1919,6 +2035,7 @@
 
       <!-- OFERTA 1 (La Mejor Oferta - Destacada): Dúo y Trío Premium 110 ml -->
       <article class="oferta-card oferta-hero">
+        <div class="oferta-card-crown"></div>
         <div class="oferta-head">
           <span class="oferta-num">N° 01 · TOP</span>
           <span class="oferta-tag oferta-tag-hero">-50% en el 3° · ¡Ahorras S/ 45!</span>
@@ -1939,6 +2056,7 @@
 
       <!-- OFERTA 2: Dúo y Trío Esencial 50 ml -->
       <article class="oferta-card">
+        <div class="oferta-card-crown"></div>
         <div class="oferta-head">
           <span class="oferta-num">N° 02</span>
           <span class="oferta-tag">Delivery Gratis desde S/ 100</span>
@@ -1959,6 +2077,7 @@
 
       <!-- OFERTA 3: Trío Pocket 10 ml -->
       <article class="oferta-card">
+        <div class="oferta-card-crown"></div>
         <div class="oferta-head">
           <span class="oferta-num">N° 03</span>
           <span class="oferta-tag">-S/ 10 en el 3°</span>
@@ -1992,30 +2111,69 @@
     </div>
 
     <div class="notas-grid">
-      <div class="nota">
-        <div class="nota-icon">F</div>
-        <div class="nota-name">Floral</div>
-        <p class="nota-list">Rosa, jazmín, peonía, magnolia.<br/>Para quien lleva la primavera puesta.</p>
-        <div class="nota-count">28 fragancias</div>
-      </div>
-      <div class="nota">
-        <div class="nota-icon">O</div>
-        <div class="nota-name">Oriental</div>
-        <p class="nota-list">Ámbar, vainilla, incienso, oud.<br/>Cálido, intenso, memorable.</p>
-        <div class="nota-count">34 fragancias</div>
-      </div>
-      <div class="nota">
-        <div class="nota-icon">A</div>
-        <div class="nota-name">Amaderado</div>
-        <p class="nota-list">Cedro, sándalo, vetiver, pachulí.<br/>Sereno como un atardecer en bosque.</p>
-        <div class="nota-count">22 fragancias</div>
-      </div>
-      <div class="nota">
-        <div class="nota-icon">C</div>
-        <div class="nota-name">Cítrico</div>
-        <p class="nota-list">Bergamota, limón, neroli, pomelo.<br/>Luminoso, fresco, sin esfuerzo.</p>
-        <div class="nota-count">18 fragancias</div>
-      </div>
+      <!-- FLORAL -->
+      <a class="nota" href="catalogo.html?family=floral" aria-label="Ver perfumes florales">
+        <div class="nota-media">
+          <img src="assets/familia-floral.jpg" alt="Familia Olfativa Floral" loading="lazy" />
+          <span class="nota-pill">FLORAL</span>
+        </div>
+        <div class="nota-body">
+          <h3 class="nota-name">Floral</h3>
+          <p class="nota-list">Rosa damascena, jazmín, peonía y magnolia.<br/>Para quien lleva la primavera puesta.</p>
+          <div class="nota-foot">
+            <span class="nota-count">28 fragancias</span>
+            <span class="nota-link">Explorar →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- ORIENTAL -->
+      <a class="nota" href="catalogo.html?family=oriental" aria-label="Ver perfumes orientales">
+        <div class="nota-media">
+          <img src="assets/familia-oriental.jpg" alt="Familia Olfativa Oriental" loading="lazy" />
+          <span class="nota-pill">ORIENTAL</span>
+        </div>
+        <div class="nota-body">
+          <h3 class="nota-name">Oriental</h3>
+          <p class="nota-list">Ámbar dorado, vainilla de Madagascar, especias y oud.<br/>Cálido, envolvente y memorable.</p>
+          <div class="nota-foot">
+            <span class="nota-count">34 fragancias</span>
+            <span class="nota-link">Explorar →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- AMADERADO -->
+      <a class="nota" href="catalogo.html?family=amaderado" aria-label="Ver perfumes amaderados">
+        <div class="nota-media">
+          <img src="assets/familia-amaderado.jpg" alt="Familia Olfativa Amaderada" loading="lazy" />
+          <span class="nota-pill">AMADERADO</span>
+        </div>
+        <div class="nota-body">
+          <h3 class="nota-name">Amaderado</h3>
+          <p class="nota-list">Cedro noble, sándalo, vetiver y pachulí.<br/>Sereno, profundo como un bosque en calma.</p>
+          <div class="nota-foot">
+            <span class="nota-count">22 fragancias</span>
+            <span class="nota-link">Explorar →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CÍTRICO -->
+      <a class="nota" href="catalogo.html?family=citrico" aria-label="Ver perfumes cítricos">
+        <div class="nota-media">
+          <img src="assets/familia-citrico.jpg" alt="Familia Olfativa Cítrica" loading="lazy" />
+          <span class="nota-pill">CÍTRICO</span>
+        </div>
+        <div class="nota-body">
+          <h3 class="nota-name">Cítrico</h3>
+          <p class="nota-list">Bergamota de Calabria, azahar de neroli y pomelo.<br/>Luminoso, fresco y lleno de energía.</p>
+          <div class="nota-foot">
+            <span class="nota-count">18 fragancias</span>
+            <span class="nota-link">Explorar →</span>
+          </div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -2325,10 +2483,8 @@
           <!-- Selector Interactivo de Tamaños -->
           <div class="card-sizes" role="group" aria-label="Selecciona un tamaño">
             ${inStock.length ? inStock.map(s => `
-              <button type="button" class="size-chip ${s.ml === defaultSize.ml ? 'active' : ''}" data-ml="${s.ml}" data-price="${s.price}" title="${s.ml} ml a S/${s.price}">
+              <button type="button" class="size-chip ${s.ml === defaultSize.ml ? 'active' : ''}" data-ml="${s.ml}" data-price="${s.price}" title="Presentación ${s.ml} ml">
                 <span class="ml">${s.ml} ml</span>
-                <span class="sep">·</span>
-                <span class="pr">S/${s.price}</span>
               </button>
             `).join('') : '<span class="size-chip disabled">Sin stock disponible</span>'}
           </div>
@@ -2342,7 +2498,7 @@
             <div class="card-actions">
               ${inStock.length ? `
                 <button type="button" class="card-quick-add" title="Añadir tamaño seleccionado a la bolsa" aria-label="Añadir a la bolsa">
-                  <svg viewBox="0 0 24 24" class="bag-icon"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                  <svg viewBox="0 0 24 24" class="bag-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                   <svg viewBox="0 0 24 24" class="check-icon"><path d="M5 13l4 4L19 7"/></svg>
                 </button>
               ` : ''}
@@ -2832,14 +2988,25 @@
     });
   })();
 
-  // ── Video Filosofía: Bucle continuo completo ──
+  // ── Video Filosofía: Bucle cinematográfico continuo y fluido ──
   (function(){
     const v = document.getElementById('filo-video') || document.querySelector('.filo-video');
     if(!v) return;
 
-    v.addEventListener('ended', () => {
-      v.currentTime = 0;
-      v.play().catch(()=>{});
+    // Disolución suave milisegundos antes del final para que el bucle fluya como comercial continuo
+    let isFading = false;
+    v.addEventListener('timeupdate', () => {
+      if(!v.duration || isFading) return;
+      const timeLeft = v.duration - v.currentTime;
+      if(timeLeft <= 0.35){
+        isFading = true;
+        v.style.transition = 'opacity 0.3s ease';
+        v.style.opacity = '0.75';
+        setTimeout(() => {
+          v.style.opacity = '1';
+          setTimeout(() => { isFading = false; }, 400);
+        }, 300);
+      }
     });
 
     const tryPlay = () => {
