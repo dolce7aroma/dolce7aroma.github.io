@@ -806,42 +806,57 @@
 
   /* ───────── Ofertas ───────── */
   .ofertas{
-    background:linear-gradient(180deg, #f7f3fa 0%, #ebe2f3 100%);
+    background:#faf7f2;
     position:relative;
+    overflow:hidden;
+  }
+  .ofertas-bg-3cols{
+    position:absolute;
+    inset:0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    z-index:0;
+    pointer-events:none;
+  }
+  .ofertas-bg-col{
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+  }
+  .ofertas-bg-veil{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(250,247,242,0.88) 0%, rgba(250,247,242,0.28) 32%, rgba(250,247,242,0.25) 75%, rgba(250,247,242,0.85) 100%);
+    z-index:1;
+    pointer-events:none;
+  }
+  .ofertas > .container{
+    position:relative;
+    z-index:2;
+  }
+  .ofertas .section-head p.right{
+    background:rgba(255,255,255,0.78);
+    padding:12px 16px;
+    border-radius:12px;
+    backdrop-filter:blur(6px);
+  }
+  @media(max-width:768px){
+    .ofertas-bg-3cols{
+      grid-template-columns:1fr;
+      grid-template-rows:repeat(3,1fr);
+    }
   }
   .ofertas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
   .oferta-card{
-    background:#ffffff;border-radius:24px;padding:42px 36px 36px;
-    border:1px solid rgba(197,160,89,0.26);
-    box-shadow:0 8px 24px rgba(44,33,53,0.04);
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(8px);
+    border-radius:24px;padding:42px 36px 36px;
+    border:1px solid rgba(197,160,89,0.32);
+    box-shadow:0 18px 40px -12px rgba(28,16,34,0.18);
     display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden;
     transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, border-color .4s;
     min-height:500px;
-    background-size:cover !important;
-    background-position:center !important;
-  }
-  .oferta-card.oferta-costa{
-    background:linear-gradient(180deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.56) 45%, rgba(255,255,255,0.78) 100%),
-               url('assets/oferta-costa.jpg?v=20261130_2') center/cover no-repeat;
-  }
-  .oferta-card.oferta-sierra{
-    background:linear-gradient(180deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.56) 45%, rgba(255,255,255,0.78) 100%),
-               url('assets/oferta-sierra.jpg?v=20261130_2') center/cover no-repeat;
-  }
-  .oferta-card.oferta-selva{
-    background:linear-gradient(180deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.56) 45%, rgba(255,255,255,0.78) 100%),
-               url('assets/oferta-selva.jpg?v=20261130_2') center/cover no-repeat;
-  }
-  .oferta-card .oferta-title,
-  .oferta-card .oferta-desc,
-  .oferta-card .oferta-price,
-  .oferta-card .oferta-tier,
-  .oferta-card .oferta-tier-label{
-    text-shadow:0 1px 4px rgba(255,255,255,0.95), 0 0 10px rgba(255,255,255,0.85);
-  }
-  .oferta-card .oferta-desc{
-    color:#22152b;
-    font-weight:500;
   }
   .oferta-card::before{
     content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;
@@ -1468,11 +1483,13 @@
   .bn-content{
     position:relative;
     z-index:2;
-    max-width:620px;
-    padding:50px 54px;
+    max-width:600px;
+    padding:46px 52px;
     display:flex;
     flex-direction:column;
-    gap:16px;
+    align-items:center;
+    text-align:center;
+    gap:14px;
     color:#fff;
   }
   .bn-badge{
@@ -1511,61 +1528,35 @@
     color:#ded4e6;
     margin:0;
   }
-  .bn-star-comet-badge{
+  .bn-brand-pill{
     display:inline-flex;
-    align-items:center;
-    gap:16px;
-    flex-wrap:wrap;
-    position:relative;
-    margin-bottom:12px;
-  }
-  .bn-shooting-star-emblem{
-    position:relative;
-    display:inline-flex;
-    align-items:center;
-    width:275px;
-    height:92px;
-    cursor:pointer;
-    transition:transform .3s cubic-bezier(.2,.8,.2,1);
-  }
-  .banner-navidad-card:hover .bn-shooting-star-emblem{
-    transform:scale(1.03);
-  }
-  .bn-shooting-star-svg{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    overflow:visible;
-  }
-  .bn-shooting-star-brand{
-    position:absolute;
-    left:22px;
-    top:48%;
-    transform:translateY(-50%);
-    z-index:3;
-    display:flex;
     align-items:center;
     justify-content:center;
-    pointer-events:none;
+    background:linear-gradient(135deg, rgba(255,255,255,0.97) 0%, rgba(255,250,238,0.95) 100%);
+    border:1.5px solid #d4af37;
+    border-radius:999px;
+    padding:6px 26px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.35), 0 0 18px rgba(212,175,55,0.32);
+    margin-bottom:2px;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .banner-navidad-card:hover .bn-brand-pill{
+    transform:scale(1.03);
+    box-shadow:0 10px 28px rgba(0,0,0,0.42), 0 0 24px rgba(212,175,55,0.48);
   }
   .bn-brand-logo-img{
-    height:64px;
+    height:48px;
     width:auto;
     object-fit:contain;
     display:block;
-    filter:contrast(1.18) brightness(0.97);
+    filter:contrast(1.1);
   }
   @media(max-width:768px){
-    .bn-shooting-star-emblem{
-      width:235px;
-      height:78px;
-    }
-    .bn-shooting-star-brand{
-      left:18px;
+    .bn-brand-pill{
+      padding:5px 20px;
     }
     .bn-brand-logo-img{
-      height:54px;
+      height:40px;
     }
   }
   .bn-lead{
@@ -2007,47 +1998,10 @@
     <img src="assets/banner-navidad-caja.jpg?v=20261130_real1" alt="Especial Navidad Dolce 7 Aroma" class="bn-bg-img" loading="eager" />
     <div class="bn-overlay"></div>
     <div class="bn-content">
-      <div class="bn-star-comet-badge">
-        <div class="bn-shooting-star-emblem" title="Dolce 7 Aroma - Especial Navidad">
-          <svg class="bn-shooting-star-svg" viewBox="0 0 275 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="cometRightFill" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.99" />
-                <stop offset="60%" stop-color="#fffdf8" stop-opacity="0.97" />
-                <stop offset="85%" stop-color="#f7ecd4" stop-opacity="0.95" />
-                <stop offset="100%" stop-color="#e5c782" stop-opacity="0.88" />
-              </linearGradient>
-              <filter id="softStarGlow" x="-10%" y="-15%" width="125%" height="135%">
-                <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="rgba(212,175,55,0.45)" />
-                <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="rgba(0,0,0,0.2)" />
-              </filter>
-            </defs>
-
-            <!-- Luminous Ivory-Champagne Comet Tail Body cradling the full logo -->
-            <path d="M 20,8 C 90,4 165,12 242,33 C 254,37 254,48 242,53 C 165,76 90,86 20,82 C 7,81 7,9 20,8 Z" 
-                  fill="url(#cometRightFill)" stroke="#d4af37" stroke-width="1.6" stroke-linejoin="round" filter="url(#softStarGlow)" />
-            
-            <!-- Pure White Inner Core so black cursive lettering & PERFUMES pop cleanly -->
-            <path d="M 24,13 C 88,10 155,18 220,36 C 228,39 228,47 220,50 C 155,70 88,79 24,76 C 14,75 14,14 24,13 Z" 
-                  fill="#ffffff" opacity="0.85" />
-
-            <!-- 5-Pointed Gold Star Head on the RIGHT, leading forward -->
-            <polygon points="244,21 249.5,34.5 264,35.8 253,45.2 256.5,59.5 244,51.8 231.5,59.5 235,45.2 224,35.8 238.5,34.5" 
-                     fill="#ffffff" stroke="#d4af37" stroke-width="2" stroke-linejoin="round" />
-            <circle cx="244" cy="43" r="3" fill="#d4af37" />
-
-            <!-- Trailing cosmic sparkles -->
-            <circle cx="268" cy="37" r="1.6" fill="#ffffff" />
-            <circle cx="272" cy="45" r="1.3" fill="#ffe285" />
-            <circle cx="265" cy="52" r="1.4" fill="#ffffff" />
-          </svg>
-
-          <div class="bn-shooting-star-brand">
-            <img src="assets/logo-navidad-dolce7aroma.png" alt="Dolce 7 Aroma" class="bn-brand-logo-img" />
-          </div>
-        </div>
-        <span class="bn-badge">🎄 EDICIÓN ESPECIAL NAVIDAD 2026</span>
+      <div class="bn-brand-pill">
+        <img src="assets/logo-navidad-dolce7aroma.png" alt="Dolce 7 Aroma" class="bn-brand-logo-img" />
       </div>
+      <span class="bn-badge">🎄 EDICIÓN ESPECIAL NAVIDAD 2026</span>
       <h2 class="bn-title">Feliz Navidad <em>Dolce 7 Aroma</em></h2>
       <p class="bn-lead">
         Packs exclusivos con bolsa boutique de regalo, atomizador de viaje y delivery gratis en Lima.
@@ -2184,6 +2138,12 @@
 
 <!-- OFERTAS -->
 <section class="block ofertas" id="ofertas" data-screen-label="Ofertas">
+  <div class="ofertas-bg-3cols" aria-hidden="true">
+    <div class="ofertas-bg-col" style="background-image:url('assets/oferta-costa.jpg?v=20261130_2');"></div>
+    <div class="ofertas-bg-col" style="background-image:url('assets/oferta-sierra.jpg?v=20261130_2');"></div>
+    <div class="ofertas-bg-col" style="background-image:url('assets/oferta-selva.jpg?v=20261130_2');"></div>
+  </div>
+  <div class="ofertas-bg-veil" aria-hidden="true"></div>
   <div class="container">
     <div class="section-head">
       <div>
@@ -2201,7 +2161,7 @@
     <div class="ofertas-grid">
 
       <!-- OFERTA 1 (La Mejor Oferta - Destacada): Dúo y Trío Premium 110 ml -->
-      <article class="oferta-card oferta-hero oferta-costa" data-region="costa">
+      <article class="oferta-card oferta-hero">
         <div class="oferta-card-crown"></div>
         <div class="oferta-head">
           <span class="oferta-num">N° 01 · TOP</span>
@@ -2222,7 +2182,7 @@
       </article>
 
       <!-- OFERTA 2: Dúo y Trío Esencial 50 ml -->
-      <article class="oferta-card oferta-sierra" data-region="sierra">
+      <article class="oferta-card">
         <div class="oferta-card-crown"></div>
         <div class="oferta-head">
           <span class="oferta-num">N° 02</span>
@@ -2243,7 +2203,7 @@
       </article>
 
       <!-- OFERTA 3: Trío Pocket 10 ml -->
-      <article class="oferta-card oferta-selva" data-region="selva">
+      <article class="oferta-card">
         <div class="oferta-card-crown"></div>
         <div class="oferta-head">
           <span class="oferta-num">N° 03</span>
