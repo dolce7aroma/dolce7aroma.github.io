@@ -821,16 +821,27 @@
     background-position:center !important;
   }
   .oferta-card.oferta-costa{
-    background:linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.84) 45%, rgba(255,255,255,0.94) 100%),
-               url('assets/oferta-costa.jpg?v=20261130_1') center/cover no-repeat;
+    background:linear-gradient(180deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.56) 45%, rgba(255,255,255,0.78) 100%),
+               url('assets/oferta-costa.jpg?v=20261130_2') center/cover no-repeat;
   }
   .oferta-card.oferta-sierra{
-    background:linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.84) 45%, rgba(255,255,255,0.94) 100%),
-               url('assets/oferta-sierra.jpg?v=20261130_1') center/cover no-repeat;
+    background:linear-gradient(180deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.56) 45%, rgba(255,255,255,0.78) 100%),
+               url('assets/oferta-sierra.jpg?v=20261130_2') center/cover no-repeat;
   }
   .oferta-card.oferta-selva{
-    background:linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.84) 45%, rgba(255,255,255,0.94) 100%),
-               url('assets/oferta-selva.jpg?v=20261130_1') center/cover no-repeat;
+    background:linear-gradient(180deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.56) 45%, rgba(255,255,255,0.78) 100%),
+               url('assets/oferta-selva.jpg?v=20261130_2') center/cover no-repeat;
+  }
+  .oferta-card .oferta-title,
+  .oferta-card .oferta-desc,
+  .oferta-card .oferta-price,
+  .oferta-card .oferta-tier,
+  .oferta-card .oferta-tier-label{
+    text-shadow:0 1px 4px rgba(255,255,255,0.95), 0 0 10px rgba(255,255,255,0.85);
+  }
+  .oferta-card .oferta-desc{
+    color:#22152b;
+    font-weight:500;
   }
   .oferta-card::before{
     content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;
@@ -1512,8 +1523,8 @@
     position:relative;
     display:inline-flex;
     align-items:center;
-    width:310px;
-    height:76px;
+    width:275px;
+    height:92px;
     cursor:pointer;
     transition:transform .3s cubic-bezier(.2,.8,.2,1);
   }
@@ -1529,32 +1540,32 @@
   }
   .bn-shooting-star-brand{
     position:absolute;
-    left:20px;
-    top:50%;
+    left:22px;
+    top:48%;
     transform:translateY(-50%);
     z-index:3;
     display:flex;
     align-items:center;
-    height:52px;
+    justify-content:center;
     pointer-events:none;
   }
   .bn-brand-logo-img{
-    height:46px;
+    height:64px;
     width:auto;
     object-fit:contain;
     display:block;
-    filter:contrast(1.08) drop-shadow(0 1px 1px rgba(255,255,255,0.4));
+    filter:contrast(1.18) brightness(0.97);
   }
   @media(max-width:768px){
     .bn-shooting-star-emblem{
-      width:260px;
-      height:64px;
+      width:235px;
+      height:78px;
     }
     .bn-shooting-star-brand{
-      left:38px;
+      left:18px;
     }
     .bn-brand-logo-img{
-      height:38px;
+      height:54px;
     }
   }
   .bn-lead{
@@ -1998,38 +2009,37 @@
     <div class="bn-content">
       <div class="bn-star-comet-badge">
         <div class="bn-shooting-star-emblem" title="Dolce 7 Aroma - Especial Navidad">
-          <svg class="bn-shooting-star-svg" viewBox="0 0 320 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="bn-shooting-star-svg" viewBox="0 0 275 92" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="cometRightFill" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
-                <stop offset="50%" stop-color="#fffdf8" stop-opacity="0.96" />
-                <stop offset="80%" stop-color="#f6ebd2" stop-opacity="0.94" />
-                <stop offset="95%" stop-color="#ecd59b" stop-opacity="0.9" />
-                <stop offset="100%" stop-color="#d4af37" stop-opacity="0.8" />
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.99" />
+                <stop offset="60%" stop-color="#fffdf8" stop-opacity="0.97" />
+                <stop offset="85%" stop-color="#f7ecd4" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#e5c782" stop-opacity="0.88" />
               </linearGradient>
-              <filter id="softStarGlow" x="-10%" y="-20%" width="125%" height="145%">
-                <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="rgba(212,175,55,0.4)" />
-                <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="rgba(0,0,0,0.18)" />
+              <filter id="softStarGlow" x="-10%" y="-15%" width="125%" height="135%">
+                <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="rgba(212,175,55,0.45)" />
+                <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="rgba(0,0,0,0.2)" />
               </filter>
             </defs>
 
-            <!-- Dynamic fluid stardust stream from left to right -->
-            <path d="M 18,10 C 100,6 200,8 285,20 C 298,24 300,34 286,40 C 200,56 100,58 18,54 C 8,53 8,11 18,10 Z" 
-                  fill="url(#cometRightFill)" stroke="#d4af37" stroke-width="1.5" stroke-linejoin="round" filter="url(#softStarGlow)" />
+            <!-- Luminous Ivory-Champagne Comet Tail Body cradling the full logo -->
+            <path d="M 20,8 C 90,4 165,12 242,33 C 254,37 254,48 242,53 C 165,76 90,86 20,82 C 7,81 7,9 20,8 Z" 
+                  fill="url(#cometRightFill)" stroke="#d4af37" stroke-width="1.6" stroke-linejoin="round" filter="url(#softStarGlow)" />
             
-            <!-- Golden inner celestial highlight -->
-            <path d="M 24,16 C 95,13 185,15 265,24 C 275,27 275,34 265,37 C 185,49 95,50 24,46 C 16,45 16,17 24,16 Z" 
-                  fill="#ffffff" opacity="0.65" />
+            <!-- Pure White Inner Core so black cursive lettering & PERFUMES pop cleanly -->
+            <path d="M 24,13 C 88,10 155,18 220,36 C 228,39 228,47 220,50 C 155,70 88,79 24,76 C 14,75 14,14 24,13 Z" 
+                  fill="#ffffff" opacity="0.85" />
 
-            <!-- 5-Pointed Star Head at the RIGHT, leading the flight forward -->
-            <polygon points="290,13 294.5,23.5 306,24.5 297,32 300,43 290,37 280,43 283,32 274,24.5 285.5,23.5" 
-                     fill="#ffffff" stroke="#d4af37" stroke-width="1.8" stroke-linejoin="round" />
-            <circle cx="290" cy="31" r="2.5" fill="#d4af37" />
+            <!-- 5-Pointed Gold Star Head on the RIGHT, leading forward -->
+            <polygon points="244,21 249.5,34.5 264,35.8 253,45.2 256.5,59.5 244,51.8 231.5,59.5 235,45.2 224,35.8 238.5,34.5" 
+                     fill="#ffffff" stroke="#d4af37" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="244" cy="43" r="3" fill="#d4af37" />
 
-            <!-- Stardust trailing sparkles heading right -->
-            <circle cx="310" cy="27" r="1.5" fill="#ffffff" />
-            <circle cx="315" cy="33" r="1.2" fill="#ffe285" />
-            <circle cx="308" cy="39" r="1.3" fill="#ffffff" />
+            <!-- Trailing cosmic sparkles -->
+            <circle cx="268" cy="37" r="1.6" fill="#ffffff" />
+            <circle cx="272" cy="45" r="1.3" fill="#ffe285" />
+            <circle cx="265" cy="52" r="1.4" fill="#ffffff" />
           </svg>
 
           <div class="bn-shooting-star-brand">
