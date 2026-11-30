@@ -4,6 +4,199 @@
   },
   "perfumes": [
     {
+      "id": "p-da-lat-kha-1of",
+      "sku": "DA-LAT-KHA",
+      "name": "Khamrah",
+      "inspiration": "Lattafa",
+      "gender": "unisex",
+      "family": "oriental",
+      "notes_top": [
+        "bergamota",
+        "limón"
+      ],
+      "notes_heart": [
+        "oud",
+        "rosa",
+        "vainilla"
+      ],
+      "notes_base": [
+        "ámbar",
+        "almizcle",
+        "madera"
+      ],
+      "description": "Profundidad oriental con calidez envolvente.",
+      "photo": "assets/perfumes/Khamrah.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 2
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 2
+        }
+      ],
+      "tag": "",
+      "intensity": "intensa",
+      "occasion": [
+        "noche",
+        "invierno"
+      ],
+      "featured": true,
+      "created_at": "2026-05-26"
+    },
+    {
+      "id": "p-da-dio-sau-2i6",
+      "sku": "DA-DIO-SAU",
+      "name": "Sauvage",
+      "inspiration": "Dior",
+      "gender": "hombre",
+      "family": "amaderado",
+      "notes_top": [
+        "bergamota de Calabria",
+        "pimienta"
+      ],
+      "notes_heart": [
+        "lavanda",
+        "geranio"
+      ],
+      "notes_base": [
+        "ambroxan",
+        "cedro"
+      ],
+      "description": "Frescura mineral con fondo amaderado salvaje.",
+      "photo": "assets/perfumes/Sauvage.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 1
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 0
+        }
+      ],
+      "tag": "mas-vendido",
+      "intensity": "moderada",
+      "occasion": [
+        "oficina",
+        "diario"
+      ],
+      "featured": true,
+      "created_at": "2026-05-26"
+    },
+    {
+      "id": "p-da-ch-gg-gzw",
+      "sku": "DA-CH-GG",
+      "name": "Good Girl",
+      "inspiration": "Carolina Herrera",
+      "gender": "mujer",
+      "family": "oriental",
+      "notes_top": [
+        "almendra",
+        "café"
+      ],
+      "notes_heart": [
+        "tuberosa",
+        "jazmín"
+      ],
+      "notes_base": [
+        "cacao",
+        "haba tonka",
+        "vainilla"
+      ],
+      "description": "Dualidad entre el bien y el mal en un frasco icónico.",
+      "photo": "assets/perfumes/Good Girl.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 2
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 2
+        }
+      ],
+      "tag": "",
+      "intensity": "intensa",
+      "occasion": [
+        "noche",
+        "cita"
+      ],
+      "featured": true,
+      "created_at": "2026-05-26"
+    },
+    {
+      "id": "p-da-lat-ye-g05",
+      "sku": "DA-LAT-YE",
+      "name": "Yara Elixir",
+      "inspiration": "Lattafa",
+      "gender": "mujer",
+      "family": "oriental",
+      "notes_top": [
+        "azafrán",
+        "bergamota"
+      ],
+      "notes_heart": [
+        "oud",
+        "rosa",
+        "jazmín"
+      ],
+      "notes_base": [
+        "ámbar",
+        "almizcle",
+        "vainilla"
+      ],
+      "description": "Versión más intensa y misteriosa de Yara.",
+      "photo": "assets/perfumes/Yara Elixir.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 2
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 2
+        }
+      ],
+      "tag": "edicion-limitada",
+      "intensity": "intensa",
+      "occasion": [
+        "noche",
+        "especial"
+      ],
+      "featured": true,
+      "created_at": "2026-05-26"
+    },
+    {
       "id": "p-sfyvxc",
       "sku": "DA-CH-BL",
       "name": "Bleu",
@@ -65,28 +258,363 @@
       }
     },
     {
-      "id": "p-o6knri",
-      "sku": "DA-PR-INV-COPY",
-      "name": "Invictus PREMIUM",
-      "inspiration": "Paco Rabanne",
-      "gender": "hombre",
-      "family": "citrico",
+      "id": "p-da-mfk-br540-pvt",
+      "sku": "DA-MFK-BR540",
+      "name": "Baccarat Rouge 540",
+      "inspiration": "Maison Francis Kurkdjian",
+      "gender": "unisex",
+      "family": "amaderado",
       "notes_top": [
-        "pomelo",
-        "mandarina",
-        "laurel"
+        "azafrán",
+        "jazmín"
       ],
       "notes_heart": [
-        "jazmín",
-        "guayaba"
+        "amberwood",
+        "ámbar gris"
+      ],
+      "notes_base": [
+        "resina de abeto",
+        "cedro",
+        "azúcar"
+      ],
+      "description": "La fragancia más codiciada del mundo.",
+      "photo": "assets/perfumes/Baccarat Rouge 540.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 2
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 2
+        }
+      ],
+      "tag": "",
+      "intensity": "moderada",
+      "occasion": [
+        "noche",
+        "especial"
+      ],
+      "featured": true,
+      "created_at": "2026-05-26"
+    },
+    {
+      "id": "p-da-pr-1m-led",
+      "sku": "DA-PR-1M",
+      "name": "One Million",
+      "inspiration": "Paco Rabanne",
+      "gender": "hombre",
+      "family": "oriental",
+      "notes_top": [
+        "pomelo",
+        "menta",
+        "canela"
+      ],
+      "notes_heart": [
+        "rosa",
+        "canela",
+        "especias"
+      ],
+      "notes_base": [
+        "cuero",
+        "madera",
+        "ámbar"
+      ],
+      "description": "El dorado del éxito masculino.",
+      "photo": "assets/perfumes/One Million.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 2
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 2
+        }
+      ],
+      "tag": "mas-vendido",
+      "intensity": "moderada",
+      "occasion": [
+        "noche",
+        "fiesta"
+      ],
+      "featured": true,
+      "created_at": "2026-05-26"
+    },
+    {
+      "id": "p-da-cre-ave-m3c",
+      "sku": "DA-CRE-AVE",
+      "name": "Aventus",
+      "inspiration": "Creed",
+      "gender": "hombre",
+      "family": "amaderado",
+      "notes_top": [
+        "piña",
+        "bergamota",
+        "grosella negra"
+      ],
+      "notes_heart": [
+        "abedul",
+        "jazmín"
+      ],
+      "notes_base": [
+        "musgo de roble",
+        "ámbar",
+        "almizcle"
+      ],
+      "description": "El rey de las fragancias masculinas.",
+      "photo": "assets/perfumes/Aventus.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 2
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 2
+        }
+      ],
+      "tag": "",
+      "intensity": "moderada",
+      "occasion": [
+        "oficina",
+        "diario"
+      ],
+      "featured": true,
+      "created_at": "2026-05-26"
+    },
+    {
+      "id": "p-da-val-bri-vy4",
+      "sku": "DA-VAL-BRI",
+      "name": "Born In Roma Intense",
+      "inspiration": "Valentino",
+      "gender": "hombre",
+      "family": "floral",
+      "notes_top": [
+        "bergamota",
+        "té de jazmín"
+      ],
+      "notes_heart": [
+        "rosa búlgara",
+        "pachulí"
       ],
       "notes_base": [
         "ámbar",
-        "almizcle",
-        "madera de roble"
+        "vainilla bourbon"
       ],
-      "description": "El triunfo en estado puro.\nVenta con su frasco original sin marcas.",
-      "photo": "assets/perfumes/Invictus Perfum D7A.jpg",
+      "description": "Una fragancia vibrante que combina modernidad con intensidad.",
+      "photo": "assets/perfumes/Born In Roma Intense.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 2
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 2
+        }
+      ],
+      "tag": "mas-vendido",
+      "intensity": "moderada",
+      "occasion": [
+        "cita",
+        "especial"
+      ],
+      "featured": true,
+      "created_at": "2026-05-26"
+    },
+    {
+      "id": "p-da-ysl-boor-xt2",
+      "sku": "DA-YSL-BOOR",
+      "name": "Black Opium Over Red",
+      "inspiration": "Yves Saint Laurent",
+      "gender": "mujer",
+      "family": "oriental",
+      "notes_top": [
+        "pera",
+        "flor de azahar"
+      ],
+      "notes_heart": [
+        "café",
+        "jazmín"
+      ],
+      "notes_base": [
+        "vainilla",
+        "patchouli",
+        "cedro"
+      ],
+      "description": "Adictiva y moderna con un corazón de café.",
+      "photo": "assets/perfumes/Black Opium Over Red.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 2
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 2
+        }
+      ],
+      "tag": "mas-vendido",
+      "intensity": "intensa",
+      "occasion": [
+        "noche",
+        "fiesta"
+      ],
+      "featured": true,
+      "created_at": "2026-05-26"
+    },
+    {
+      "id": "p-da-hb-btse-o0z",
+      "sku": "DA-HB-BTSE",
+      "name": "Boss The Scent Elixir",
+      "inspiration": "Hugo Boss",
+      "gender": "hombre",
+      "family": "oriental",
+      "notes_top": [
+        "jengibre",
+        "pimienta"
+      ],
+      "notes_heart": [
+        "notas de cuero",
+        "madera"
+      ],
+      "notes_base": [
+        "ámbar",
+        "almizcle"
+      ],
+      "description": "Seducción intensa masculina en versión elixir.",
+      "photo": "assets/perfumes/Boss The Scent Elixir.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 2
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 2
+        }
+      ],
+      "tag": "mas-vendido",
+      "intensity": "intensa",
+      "occasion": [
+        "noche",
+        "cita"
+      ],
+      "featured": true,
+      "created_at": "2026-05-26"
+    },
+    {
+      "id": "p-da-kay-ybm-mb8",
+      "sku": "DA-KAY-YBM",
+      "name": "Yum Boujee Marshmallow",
+      "inspiration": "Kayali",
+      "gender": "mujer",
+      "family": "oriental",
+      "notes_top": [
+        "naranja sanguina",
+        "frambuesa"
+      ],
+      "notes_heart": [
+        "rosa turca",
+        "jazmín"
+      ],
+      "notes_base": [
+        "vainilla",
+        "almizcle",
+        "ámbar"
+      ],
+      "description": "Golosa y adictiva como un marshmallow de lujo.",
+      "photo": "assets/perfumes/Yum Boujee Marshmallow.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 2
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 2
+        }
+      ],
+      "tag": "edicion-limitada",
+      "intensity": "moderada",
+      "occasion": [
+        "noche",
+        "especial"
+      ],
+      "featured": true,
+      "created_at": "2026-05-26"
+    },
+    {
+      "id": "p-da-ch-212vip-9aw",
+      "sku": "DA-CH-212VIP",
+      "name": "212 VIP",
+      "inspiration": "Carolina Herrera",
+      "gender": "mujer",
+      "family": "oriental",
+      "notes_top": [
+        "ron",
+        "maracuyá"
+      ],
+      "notes_heart": [
+        "gardenia",
+        "almizcle"
+      ],
+      "notes_base": [
+        "vainilla",
+        "haba tonka"
+      ],
+      "description": "Glamour y sensualidad en un frasco icónico.",
+      "photo": "assets/perfumes/212 Vip.jpg",
       "sizes": [
         {
           "ml": 110,
@@ -95,7 +623,7 @@
         },
         {
           "ml": 50,
-          "price": 65,
+          "price": 55,
           "stock": 0
         },
         {
@@ -104,17 +632,61 @@
           "stock": 0
         }
       ],
-      "tag": "edicion-limitada",
+      "tag": "",
       "intensity": "moderada",
       "occasion": [
+        "oficina",
         "diario"
       ],
       "featured": false,
-      "created_at": "2026-05-26",
-      "frascoPremium": {
-        "disponible": false,
-        "precio": 0
-      }
+      "created_at": "2026-05-26"
+    },
+    {
+      "id": "p-da-ch-212vb-jpw",
+      "sku": "DA-CH-212VB",
+      "name": "212 VIP Black",
+      "inspiration": "Carolina Herrera",
+      "gender": "hombre",
+      "family": "oriental",
+      "notes_top": [
+        "ron",
+        "limón"
+      ],
+      "notes_heart": [
+        "almizcle",
+        "cuero"
+      ],
+      "notes_base": [
+        "sándalo",
+        "ámbar"
+      ],
+      "description": "Intensidad masculina con un toque de ron.",
+      "photo": "assets/perfumes/212 Vip Black.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 2
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 2
+        }
+      ],
+      "tag": "",
+      "intensity": "intensa",
+      "occasion": [
+        "noche",
+        "fiesta"
+      ],
+      "featured": false,
+      "created_at": "2026-05-26"
     },
     {
       "id": "p-da-afn-9pm-msz",
@@ -208,100 +780,6 @@
       "occasion": [
         "noche",
         "especial"
-      ],
-      "featured": false,
-      "created_at": "2026-05-26"
-    },
-    {
-      "id": "p-da-ch-212vip-9aw",
-      "sku": "DA-CH-212VIP",
-      "name": "212 VIP",
-      "inspiration": "Carolina Herrera",
-      "gender": "mujer",
-      "family": "oriental",
-      "notes_top": [
-        "ron",
-        "maracuyá"
-      ],
-      "notes_heart": [
-        "gardenia",
-        "almizcle"
-      ],
-      "notes_base": [
-        "vainilla",
-        "haba tonka"
-      ],
-      "description": "Glamour y sensualidad en un frasco icónico.",
-      "photo": "assets/perfumes/212 Vip.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 0
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 0
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 0
-        }
-      ],
-      "tag": "",
-      "intensity": "moderada",
-      "occasion": [
-        "oficina",
-        "diario"
-      ],
-      "featured": false,
-      "created_at": "2026-05-26"
-    },
-    {
-      "id": "p-da-ch-212vb-jpw",
-      "sku": "DA-CH-212VB",
-      "name": "212 VIP Black",
-      "inspiration": "Carolina Herrera",
-      "gender": "hombre",
-      "family": "oriental",
-      "notes_top": [
-        "ron",
-        "limón"
-      ],
-      "notes_heart": [
-        "almizcle",
-        "cuero"
-      ],
-      "notes_base": [
-        "sándalo",
-        "ámbar"
-      ],
-      "description": "Intensidad masculina con un toque de ron.",
-      "photo": "assets/perfumes/212 Vip Black.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 2
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 2
-        }
-      ],
-      "tag": "",
-      "intensity": "intensa",
-      "occasion": [
-        "noche",
-        "fiesta"
       ],
       "featured": false,
       "created_at": "2026-05-26"
@@ -601,55 +1079,6 @@
       "created_at": "2026-05-26"
     },
     {
-      "id": "p-da-cre-ave-m3c",
-      "sku": "DA-CRE-AVE",
-      "name": "Aventus",
-      "inspiration": "Creed",
-      "gender": "hombre",
-      "family": "amaderado",
-      "notes_top": [
-        "piña",
-        "bergamota",
-        "grosella negra"
-      ],
-      "notes_heart": [
-        "abedul",
-        "jazmín"
-      ],
-      "notes_base": [
-        "musgo de roble",
-        "ámbar",
-        "almizcle"
-      ],
-      "description": "El rey de las fragancias masculinas.",
-      "photo": "assets/perfumes/Aventus.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 2
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 2
-        }
-      ],
-      "tag": "",
-      "intensity": "moderada",
-      "occasion": [
-        "oficina",
-        "diario"
-      ],
-      "featured": true,
-      "created_at": "2026-05-26"
-    },
-    {
       "id": "p-da-azz-aph-xz0",
       "sku": "DA-AZZ-APH",
       "name": "Azzaro Pour Homme",
@@ -696,54 +1125,6 @@
         "oficina"
       ],
       "featured": false,
-      "created_at": "2026-05-26"
-    },
-    {
-      "id": "p-da-mfk-br540-pvt",
-      "sku": "DA-MFK-BR540",
-      "name": "Baccarat Rouge 540",
-      "inspiration": "Maison Francis Kurkdjian",
-      "gender": "unisex",
-      "family": "amaderado",
-      "notes_top": [
-        "azafrán",
-        "jazmín"
-      ],
-      "notes_heart": [
-        "amberwood",
-        "ámbar gris"
-      ],
-      "notes_base": [
-        "resina de abeto",
-        "cedro",
-        "azúcar"
-      ],
-      "description": "La fragancia más codiciada del mundo.",
-      "photo": "assets/perfumes/Baccarat Rouge 540.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 2
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 2
-        }
-      ],
-      "tag": "",
-      "intensity": "moderada",
-      "occasion": [
-        "noche",
-        "especial"
-      ],
-      "featured": true,
       "created_at": "2026-05-26"
     },
     {
@@ -846,54 +1227,6 @@
       "created_at": "2026-05-26"
     },
     {
-      "id": "p-da-ysl-boor-xt2",
-      "sku": "DA-YSL-BOOR",
-      "name": "Black Opium Over Red",
-      "inspiration": "Yves Saint Laurent",
-      "gender": "mujer",
-      "family": "oriental",
-      "notes_top": [
-        "pera",
-        "flor de azahar"
-      ],
-      "notes_heart": [
-        "café",
-        "jazmín"
-      ],
-      "notes_base": [
-        "vainilla",
-        "patchouli",
-        "cedro"
-      ],
-      "description": "Adictiva y moderna con un corazón de café.",
-      "photo": "assets/perfumes/Black Opium Over Red.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 2
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 2
-        }
-      ],
-      "tag": "mas-vendido",
-      "intensity": "intensa",
-      "occasion": [
-        "noche",
-        "fiesta"
-      ],
-      "featured": true,
-      "created_at": "2026-05-26"
-    },
-    {
       "id": "p-da-pr-bxs-ls9",
       "sku": "DA-PR-BXS",
       "name": "Black XS",
@@ -943,53 +1276,6 @@
       "created_at": "2026-05-26"
     },
     {
-      "id": "p-da-val-bri-vy4",
-      "sku": "DA-VAL-BRI",
-      "name": "Born In Roma Intense",
-      "inspiration": "Valentino",
-      "gender": "hombre",
-      "family": "floral",
-      "notes_top": [
-        "bergamota",
-        "té de jazmín"
-      ],
-      "notes_heart": [
-        "rosa búlgara",
-        "pachulí"
-      ],
-      "notes_base": [
-        "ámbar",
-        "vainilla bourbon"
-      ],
-      "description": "Una fragancia vibrante que combina modernidad con intensidad.",
-      "photo": "assets/perfumes/Born In Roma Intense.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 2
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 2
-        }
-      ],
-      "tag": "mas-vendido",
-      "intensity": "moderada",
-      "occasion": [
-        "cita",
-        "especial"
-      ],
-      "featured": true,
-      "created_at": "2026-05-26"
-    },
-    {
       "id": "p-da-hb-bbe-bcl",
       "sku": "DA-HB-BBE",
       "name": "Boss Bottled Elixir",
@@ -1035,53 +1321,6 @@
         "oficina"
       ],
       "featured": false,
-      "created_at": "2026-05-26"
-    },
-    {
-      "id": "p-da-hb-btse-o0z",
-      "sku": "DA-HB-BTSE",
-      "name": "Boss The Scent Elixir",
-      "inspiration": "Hugo Boss",
-      "gender": "hombre",
-      "family": "oriental",
-      "notes_top": [
-        "jengibre",
-        "pimienta"
-      ],
-      "notes_heart": [
-        "notas de cuero",
-        "madera"
-      ],
-      "notes_base": [
-        "ámbar",
-        "almizcle"
-      ],
-      "description": "Seducción intensa masculina en versión elixir.",
-      "photo": "assets/perfumes/Boss The Scent Elixir.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 2
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 2
-        }
-      ],
-      "tag": "mas-vendido",
-      "intensity": "intensa",
-      "occasion": [
-        "noche",
-        "cita"
-      ],
-      "featured": true,
       "created_at": "2026-05-26"
     },
     {
@@ -1720,54 +1959,6 @@
       "created_at": "2026-05-26"
     },
     {
-      "id": "p-da-ch-gg-gzw",
-      "sku": "DA-CH-GG",
-      "name": "Good Girl",
-      "inspiration": "Carolina Herrera",
-      "gender": "mujer",
-      "family": "oriental",
-      "notes_top": [
-        "almendra",
-        "café"
-      ],
-      "notes_heart": [
-        "tuberosa",
-        "jazmín"
-      ],
-      "notes_base": [
-        "cacao",
-        "haba tonka",
-        "vainilla"
-      ],
-      "description": "Dualidad entre el bien y el mal en un frasco icónico.",
-      "photo": "assets/perfumes/Good Girl.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 2
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 2
-        }
-      ],
-      "tag": "",
-      "intensity": "intensa",
-      "occasion": [
-        "noche",
-        "cita"
-      ],
-      "featured": true,
-      "created_at": "2026-05-26"
-    },
-    {
       "id": "p-da-ch-ggs-ux2",
       "sku": "DA-CH-GGS",
       "name": "Good Girl Supreme",
@@ -2058,6 +2249,58 @@
       "created_at": "2026-05-26"
     },
     {
+      "id": "p-o6knri",
+      "sku": "DA-PR-INV-COPY",
+      "name": "Invictus PREMIUM",
+      "inspiration": "Paco Rabanne",
+      "gender": "hombre",
+      "family": "citrico",
+      "notes_top": [
+        "pomelo",
+        "mandarina",
+        "laurel"
+      ],
+      "notes_heart": [
+        "jazmín",
+        "guayaba"
+      ],
+      "notes_base": [
+        "ámbar",
+        "almizcle",
+        "madera de roble"
+      ],
+      "description": "El triunfo en estado puro.\nVenta con su frasco original sin marcas.",
+      "photo": "assets/perfumes/Invictus Perfum D7A.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 0
+        },
+        {
+          "ml": 50,
+          "price": 65,
+          "stock": 0
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 0
+        }
+      ],
+      "tag": "edicion-limitada",
+      "intensity": "moderada",
+      "occasion": [
+        "diario"
+      ],
+      "featured": false,
+      "created_at": "2026-05-26",
+      "frascoPremium": {
+        "disponible": false,
+        "precio": 0
+      }
+    },
+    {
       "id": "p-da-pr-inve-htg",
       "sku": "DA-PR-INVE",
       "name": "Invictus Victory Elixir",
@@ -2153,55 +2396,6 @@
         "especial"
       ],
       "featured": false,
-      "created_at": "2026-05-26"
-    },
-    {
-      "id": "p-da-lat-kha-1of",
-      "sku": "DA-LAT-KHA",
-      "name": "Khamrah",
-      "inspiration": "Lattafa",
-      "gender": "unisex",
-      "family": "oriental",
-      "notes_top": [
-        "bergamota",
-        "limón"
-      ],
-      "notes_heart": [
-        "oud",
-        "rosa",
-        "vainilla"
-      ],
-      "notes_base": [
-        "ámbar",
-        "almizcle",
-        "madera"
-      ],
-      "description": "Profundidad oriental con calidez envolvente.",
-      "photo": "assets/perfumes/Khamrah.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 2
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 2
-        }
-      ],
-      "tag": "",
-      "intensity": "intensa",
-      "occasion": [
-        "noche",
-        "invierno"
-      ],
-      "featured": true,
       "created_at": "2026-05-26"
     },
     {
@@ -2404,6 +2598,55 @@
         "disponible": false,
         "precio": 0
       }
+    },
+    {
+      "id": "p-da-kil-pg-fru",
+      "sku": "DA-JPG-LBPG",
+      "name": "Le Beau Paradise Garden",
+      "inspiration": "Jean Paul Gaultier",
+      "gender": "hombre",
+      "family": "floral",
+      "notes_top": [
+        "melocotón",
+        "frambuesa"
+      ],
+      "notes_heart": [
+        "rosa",
+        "magnolia",
+        "ylang ylang"
+      ],
+      "notes_base": [
+        "ámbar",
+        "almizcle",
+        "sándalo"
+      ],
+      "description": "Inspirado en Le Beau Paradise Garden de Jean Paul Gaultier. Un paraíso tropical, fresco y seductor.",
+      "photo": "assets/perfumes/Paradise Garden.jpg",
+      "sizes": [
+        {
+          "ml": 110,
+          "price": 90,
+          "stock": 2
+        },
+        {
+          "ml": 50,
+          "price": 55,
+          "stock": 2
+        },
+        {
+          "ml": 10,
+          "price": 20,
+          "stock": 2
+        }
+      ],
+      "tag": "",
+      "intensity": "moderada",
+      "occasion": [
+        "cita",
+        "especial"
+      ],
+      "featured": false,
+      "created_at": "2026-05-26"
     },
     {
       "id": "p-da-jpg-lm-46y",
@@ -2658,56 +2901,6 @@
       }
     },
     {
-      "id": "p-da-pr-1m-led",
-      "sku": "DA-PR-1M",
-      "name": "One Million",
-      "inspiration": "Paco Rabanne",
-      "gender": "hombre",
-      "family": "oriental",
-      "notes_top": [
-        "pomelo",
-        "menta",
-        "canela"
-      ],
-      "notes_heart": [
-        "rosa",
-        "canela",
-        "especias"
-      ],
-      "notes_base": [
-        "cuero",
-        "madera",
-        "ámbar"
-      ],
-      "description": "El dorado del éxito masculino.",
-      "photo": "assets/perfumes/One Million.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 2
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 2
-        }
-      ],
-      "tag": "mas-vendido",
-      "intensity": "moderada",
-      "occasion": [
-        "noche",
-        "fiesta"
-      ],
-      "featured": true,
-      "created_at": "2026-05-26"
-    },
-    {
       "id": "p-da-pr-1me-ls2",
       "sku": "DA-PR-1ME",
       "name": "One Million Elixir",
@@ -2801,55 +2994,6 @@
       "occasion": [
         "diario",
         "oficina"
-      ],
-      "featured": false,
-      "created_at": "2026-05-26"
-    },
-    {
-      "id": "p-da-kil-pg-fru",
-      "sku": "DA-JPG-LBPG",
-      "name": "Le Beau Paradise Garden",
-      "inspiration": "Jean Paul Gaultier",
-      "gender": "hombre",
-      "family": "floral",
-      "notes_top": [
-        "melocotón",
-        "frambuesa"
-      ],
-      "notes_heart": [
-        "rosa",
-        "magnolia",
-        "ylang ylang"
-      ],
-      "notes_base": [
-        "ámbar",
-        "almizcle",
-        "sándalo"
-      ],
-      "description": "Inspirado en Le Beau Paradise Garden de Jean Paul Gaultier. Un paraíso tropical, fresco y seductor.",
-      "photo": "assets/perfumes/Paradise Garden.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 2
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 2
-        }
-      ],
-      "tag": "",
-      "intensity": "moderada",
-      "occasion": [
-        "cita",
-        "especial"
       ],
       "featured": false,
       "created_at": "2026-05-26"
@@ -2949,53 +3093,6 @@
         "verano"
       ],
       "featured": false,
-      "created_at": "2026-05-26"
-    },
-    {
-      "id": "p-da-dio-sau-2i6",
-      "sku": "DA-DIO-SAU",
-      "name": "Sauvage",
-      "inspiration": "Dior",
-      "gender": "hombre",
-      "family": "amaderado",
-      "notes_top": [
-        "bergamota de Calabria",
-        "pimienta"
-      ],
-      "notes_heart": [
-        "lavanda",
-        "geranio"
-      ],
-      "notes_base": [
-        "ambroxan",
-        "cedro"
-      ],
-      "description": "Frescura mineral con fondo amaderado salvaje.",
-      "photo": "assets/perfumes/Sauvage.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 1
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 0
-        }
-      ],
-      "tag": "mas-vendido",
-      "intensity": "moderada",
-      "occasion": [
-        "oficina",
-        "diario"
-      ],
-      "featured": true,
       "created_at": "2026-05-26"
     },
     {
@@ -3142,103 +3239,6 @@
         "diario"
       ],
       "featured": false,
-      "created_at": "2026-05-26"
-    },
-    {
-      "id": "p-da-lat-ye-g05",
-      "sku": "DA-LAT-YE",
-      "name": "Yara Elixir",
-      "inspiration": "Lattafa",
-      "gender": "mujer",
-      "family": "oriental",
-      "notes_top": [
-        "azafrán",
-        "bergamota"
-      ],
-      "notes_heart": [
-        "oud",
-        "rosa",
-        "jazmín"
-      ],
-      "notes_base": [
-        "ámbar",
-        "almizcle",
-        "vainilla"
-      ],
-      "description": "Versión más intensa y misteriosa de Yara.",
-      "photo": "assets/perfumes/Yara Elixir.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 2
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 2
-        }
-      ],
-      "tag": "edicion-limitada",
-      "intensity": "intensa",
-      "occasion": [
-        "noche",
-        "especial"
-      ],
-      "featured": true,
-      "created_at": "2026-05-26"
-    },
-    {
-      "id": "p-da-kay-ybm-mb8",
-      "sku": "DA-KAY-YBM",
-      "name": "Yum Boujee Marshmallow",
-      "inspiration": "Kayali",
-      "gender": "mujer",
-      "family": "oriental",
-      "notes_top": [
-        "naranja sanguina",
-        "frambuesa"
-      ],
-      "notes_heart": [
-        "rosa turca",
-        "jazmín"
-      ],
-      "notes_base": [
-        "vainilla",
-        "almizcle",
-        "ámbar"
-      ],
-      "description": "Golosa y adictiva como un marshmallow de lujo.",
-      "photo": "assets/perfumes/Yum Boujee Marshmallow.jpg",
-      "sizes": [
-        {
-          "ml": 110,
-          "price": 90,
-          "stock": 2
-        },
-        {
-          "ml": 50,
-          "price": 55,
-          "stock": 2
-        },
-        {
-          "ml": 10,
-          "price": 20,
-          "stock": 2
-        }
-      ],
-      "tag": "edicion-limitada",
-      "intensity": "moderada",
-      "occasion": [
-        "noche",
-        "especial"
-      ],
-      "featured": true,
       "created_at": "2026-05-26"
     }
   ]

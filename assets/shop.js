@@ -47,7 +47,7 @@ function openWhatsAppDirect(phone, text) {
   // Xerjoff) cae en "diseñador".
   const ARABE_BRANDS = new Set(['Afnan', 'Lattafa', 'Bharara', 'Kayali']);
   function giftEstiloFor(p){ return ARABE_BRANDS.has(p.inspiration) ? 'arabe' : 'disenador'; }
-  const STORAGE_CATALOG = 'dolce-aroma-perfumes-v1'; // (compat: edits del admin)
+  const STORAGE_CATALOG = 'dolce-aroma-perfumes-v2'; // (compat: edits del admin)
   const STORAGE_CART    = 'dolce-aroma-cart-v1';
   const CATALOG_URLS    = ['data/productos.json', 'data/perfumes.json'];
   const ZONAS_URL       = 'data/zonas-envio.json';

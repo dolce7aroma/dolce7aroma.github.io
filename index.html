@@ -551,9 +551,14 @@
   }
   .card-notes{
     font-size:12px !important;
-    color:var(--plum-700) !important;
-    line-height:1.5 !important;
-    margin:0 !important;
+    line-height:1.4 !important;
+    color:var(--muted) !important;
+    display:-webkit-box !important;
+    -webkit-line-clamp:2 !important;
+    -webkit-box-orient:vertical !important;
+    overflow:hidden !important;
+    min-height:34px !important;
+    max-height:34px !important;
   }
   .card-notes b{
     font-family:'Cormorant Garamond', Georgia, serif;
@@ -1644,6 +1649,26 @@
   .gcg-arrow svg{
     width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;
   }
+  
+  .gcg-track-wrap{position:relative;}
+  .gcg-float-arrow{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:10;
+    width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.92);backdrop-filter:blur(6px);
+    border:1px solid rgba(197,160,89,0.35);color:var(--plum);display:grid;place-items:center;
+    box-shadow:0 6px 18px rgba(44,33,53,0.15);cursor:pointer;transition:all .2s ease;
+  }
+  .gcg-float-arrow:hover{
+    background:var(--plum);color:#ffffff;border-color:var(--plum);transform:translateY(-50%) scale(1.08);
+  }
+  .gcg-float-arrow svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2}
+  .gcg-float-prev{left:6px;}
+  .gcg-float-next{right:6px;}
+  @media(max-width:768px){
+    .gcg-float-arrow{width:36px;height:36px;}
+    .gcg-float-prev{left:2px;}
+    .gcg-float-next{right:2px;}
+  }
+
   .gcg-track-wrap{
     position:relative;overflow:hidden;margin:0 -20px;padding:12px 20px 8px;
   }
@@ -1907,15 +1932,12 @@
         <img src="assets/logo-navidad-dolce7aroma.png" alt="Dolce 7 Aroma" class="bn-brand-logo" />
         <span class="bn-badge">🎄 EDICIÓN ESPECIAL NAVIDAD 2026</span>
       </div>
-      <h2 class="bn-title">Regala Alta Perfumería <em>en esta Navidad</em></h2>
+      <h2 class="bn-title">Feliz Navidad <em>Dolce 7 Aroma</em></h2>
       <p class="bn-lead">
-        Descuentos exclusivos desde el 15% en todos nuestros packs de regalo, con bolsa boutique de cortesía y atomizador recargable para viaje.
-      </p>
-      <p class="bn-hook">
-        ✨ Arma tu combinación ideal con delivery gratis en Lima y asegura tu entrega navideña antes de que se agoten los cupos.
+        Packs exclusivos con bolsa boutique de regalo, atomizador de viaje y delivery gratis en Lima.
       </p>
       <div class="bn-cta-btn">
-        Ver Estuches y Armar mi Regalo
+        Ver Packs y Guía de Regalos
         <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </div>
     </div>
@@ -1962,7 +1984,9 @@
         </div>
       </div>
       <div class="gcg-track-wrap">
+        <button class="gcg-float-arrow gcg-float-prev" data-carousel-prev="hombre" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <div class="gcg-track" id="featured-men"></div>
+        <button class="gcg-float-arrow gcg-float-next" data-carousel-next="hombre" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
       </div>
       <div class="gcg-dots" id="dots-hombre"></div>
     </div>
@@ -1985,7 +2009,9 @@
         </div>
       </div>
       <div class="gcg-track-wrap">
+        <button class="gcg-float-arrow gcg-float-prev" data-carousel-prev="mujer" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <div class="gcg-track" id="featured-women"></div>
+        <button class="gcg-float-arrow gcg-float-next" data-carousel-next="mujer" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
       </div>
       <div class="gcg-dots" id="dots-mujer"></div>
     </div>
@@ -2066,7 +2092,7 @@
           <span class="oferta-tag oferta-tag-hero">-50% en el 3° · ¡Ahorras S/ 45!</span>
         </div>
         <h3 class="oferta-title">Dúo & Trío <em>Premium</em><br/>110 ml</h3>
-        <p class="oferta-desc">Nuestra presentación más exclusiva. Máxima fijación y el costo por mililitro más conveniente. <strong>El segundo a S/ 150 y el tercero llega con 50% de descuento directo.</strong></p>
+        <p class="oferta-desc">Presentación exclusiva de máxima fijación. <strong>Lleva dos con descuento y el tercero a mitad de precio directo.</strong></p>
         <div class="oferta-foot">
           <div>
             <div class="oferta-tiers">
@@ -2087,7 +2113,7 @@
           <span class="oferta-tag">Delivery Gratis desde S/ 100</span>
         </div>
         <h3 class="oferta-title">Dúo & Trío <em>Esencial</em><br/>50 ml</h3>
-        <p class="oferta-desc">El equilibrio perfecto para tocador o cartera. Dos frascos para alternar tus fragancias favoritas. <strong>Lleva dos frascos por S/ 100 con delivery incluido.</strong></p>
+        <p class="oferta-desc">El tamaño ideal de tocador. <strong>Combina dos frascos favoritos por solo S/ 100 con delivery incluido.</strong></p>
         <div class="oferta-foot">
           <div>
             <div class="oferta-tiers">
@@ -2108,7 +2134,7 @@
           <span class="oferta-tag">-S/ 10 en el 3°</span>
         </div>
         <h3 class="oferta-title">Trío <em>Pocket</em><br/>10 ml</h3>
-        <p class="oferta-desc">Ideal para llevar en el bolsillo o cartera, retocar el aroma en cualquier momento o probar fragancias antes de comprar en grande. <strong>El tercero, diez soles menos.</strong></p>
+        <p class="oferta-desc">Perfecto para bolsillo o cartera. <strong>Combina tres fragancias variadas y ahorra diez soles en la tercera.</strong></p>
         <div class="oferta-foot">
           <div class="oferta-price">S/ 50<small>antes S/ 60</small></div>
           <a class="oferta-cta" href="catalogo.html?ml=10">Armar trío <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -2453,7 +2479,7 @@
 </footer>
 
 <script src="assets/site-modals.js?v=20261127_v30"></script>
-<script src="assets/shop.js?v=20261127_v30"></script>
+<script src="assets/shop.js?v=20261130_v33"></script>
 <script>
   // ── Render perfumes destacados (featured:true) usando el catálogo compartido ──
   const FAMILY_LABEL_HOME = {floral:'Floral',oriental:'Oriental',amaderado:'Amaderado',citrico:'Cítrico',chipre:'Chipre',aromatico:'Aromático',frutal:'Frutal'};
@@ -2612,7 +2638,7 @@
     setupHeroCarousel(heroPool);
 
     // Separación por Género (Hombre & Mujer)
-    const menList = list.filter(p => (p.gender||'').toLowerCase().includes('hombre'));
+    const menList = list.filter(p => (p.gender||'').toLowerCase().includes('hombre') || (p.gender||'').toLowerCase().includes('unisex'));
     const womenList = list.filter(p => (p.gender||'').toLowerCase().includes('mujer') || (p.gender||'').toLowerCase().includes('unisex'));
 
     const elMen = document.getElementById('featured-men');
