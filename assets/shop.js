@@ -133,19 +133,29 @@ function openWhatsAppDirect(phone, text) {
 
   // ─── Carga catálogo ───
   async function loadCatalog(){
-    // Prioridad: edits locales del admin → productos.json → perfumes.json
-    try{
-      const raw = localStorage.getItem(STORAGE_CATALOG);
-      if(raw){ const d = JSON.parse(raw); if(Array.isArray(d.perfumes) && d.perfumes.length){ catalog = d.perfumes.filter(p => p.activo !== false); return; } }
-    }catch(e){}
+    // En la web pública, siempre consultar la versión más reciente del servidor para reflejar
+    // cambios de stock y destacados al instante. Si no hay conexión, usar localStorage de respaldo.
     for(const u of CATALOG_URLS){
       try{
-        const r = await fetch(u, {cache:'no-cache'});
+        const r = await fetch(u + '?v=' + Date.now(), {cache:'no-cache'});
         if(!r.ok) continue;
         const j = await r.json();
-        if(Array.isArray(j.perfumes) && j.perfumes.length){ catalog = j.perfumes.filter(p => p.activo !== false); return; }
+        if(Array.isArray(j.perfumes) && j.perfumes.length){
+          catalog = j.perfumes.filter(p => p.activo !== false);
+          return;
+        }
       }catch(e){ /* siguiente */ }
     }
+    try{
+      const raw = localStorage.getItem(STORAGE_CATALOG);
+      if(raw){
+        const d = JSON.parse(raw);
+        if(Array.isArray(d.perfumes) && d.perfumes.length){
+          catalog = d.perfumes.filter(p => p.activo !== false);
+          return;
+        }
+      }
+    }catch(e){}
     catalog = [];
   }
 

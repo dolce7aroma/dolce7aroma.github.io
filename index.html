@@ -877,13 +877,14 @@
   /* ───────── Notas olfativas ───────── */
   .notas{
     position:relative;
-    background:linear-gradient(180deg, rgba(250,248,245,0.92) 0%, rgba(246,242,236,0.85) 50%, rgba(250,248,245,0.95) 100%),
-               url('assets/nature-harmony-bg.jpg') center/cover no-repeat;
+    background:linear-gradient(180deg, rgba(250,248,245,0.72) 0%, rgba(246,242,236,0.28) 40%, rgba(246,242,236,0.28) 70%, rgba(250,248,245,0.85) 100%),
+               url('assets/nature-harmony-bg.jpg') center center/cover no-repeat;
     overflow:hidden;
+    padding:70px 0 80px;
   }
   .notas::before{
     content:"";position:absolute;inset:0;
-    background:radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.45) 0%, transparent 75%);
+    background:radial-gradient(ellipse at 50% 25%, rgba(255,255,255,0.3) 0%, transparent 80%);
     pointer-events:none;
   }
   .notas-grid{
@@ -1483,19 +1484,45 @@
   .bn-brand-logo{
     height:36px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.45));
   }
-  .bn-curiosity-row{
-    display:flex;flex-wrap:wrap;gap:10px;margin-top:2px;
+  .bn-lead{
+    font-size:clamp(17px, 2vw, 22px);
+    font-weight:400;
+    line-height:1.42;
+    color:#f7f0e6;
+    margin:0;
+    max-width:620px;
+    text-shadow:0 2px 10px rgba(0,0,0,0.5);
   }
-  .bn-curiosity-pill{
-    font-size:12.5px;padding:7px 16px;border-radius:999px;
-    background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);
-    color:#f6f2ec;display:inline-flex;align-items:center;gap:7px;
-    backdrop-filter:blur(4px);transition:border-color .2s ease;
+  .bn-hook{
+    font-size:14.5px;
+    color:#e5c792;
+    margin:0;
+    font-weight:500;
+    letter-spacing:0.02em;
+    text-shadow:0 1px 8px rgba(0,0,0,0.4);
   }
-  .bn-curiosity-pill.is-highlight{
-    background:rgba(168,137,90,0.22);border-color:#dfbe82;color:#ffffff;
+  .bn-cta-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:linear-gradient(135deg, #e5c792 0%, #c5a059 100%) !important;
+    color:#1a1020 !important;
+    font-size:13px !important;
+    font-weight:700 !important;
+    letter-spacing:0.16em !important;
+    text-transform:uppercase !important;
+    padding:16px 36px !important;
+    border-radius:999px !important;
+    width:fit-content !important;
+    margin-top:4px !important;
+    transition:all .3s ease !important;
+    box-shadow:0 10px 28px rgba(197,160,89,0.45) !important;
   }
-  .bn-star{color:#e5c792;font-size:11px}
+  .banner-navidad-card:hover .bn-cta-btn{
+    background:linear-gradient(135deg, #f0dfb8 0%, #d4b06a 100%) !important;
+    transform:translateY(-2px) translateX(4px) !important;
+    box-shadow:0 14px 36px rgba(197,160,89,0.6) !important;
+  }
   .bn-packs-row{
     display:flex;
     flex-wrap:wrap;
@@ -1881,17 +1908,15 @@
         <span class="bn-badge">🎄 EDICIÓN ESPECIAL NAVIDAD 2026</span>
       </div>
       <h2 class="bn-title">Regala Alta Perfumería <em>en esta Navidad</em></h2>
-      <p class="bn-desc">
-        Descubre nuestros <b>descuentos exclusivos desde el 15% en packs para regalar</b> y promociones especiales en tu segunda y tercera fragancia. Cada estuche de regalo incluye <b>bolsa boutique de cortesía</b>, atomizador recargable para viaje y delivery gratis en Lima.
+      <p class="bn-lead">
+        Descuentos exclusivos desde el 15% en todos nuestros packs de regalo, con bolsa boutique de cortesía y atomizador recargable para viaje.
       </p>
-      <div class="bn-curiosity-row">
-        <span class="bn-curiosity-pill"><span class="bn-star">✦</span> Descuentos escalonados en 2do y 3er perfume</span>
-        <span class="bn-curiosity-pill is-highlight"><span class="bn-star">✦</span> Hasta 50% de ahorro directo en packs</span>
-        <span class="bn-curiosity-pill"><span class="bn-star">✦</span> Presentación de lujo lista para obsequiar</span>
-      </div>
+      <p class="bn-hook">
+        ✨ Arma tu combinación ideal con delivery gratis en Lima y asegura tu entrega navideña antes de que se agoten los cupos.
+      </p>
       <div class="bn-cta-btn">
-        Descubrir packs y precios especiales
-        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        Ver Estuches y Armar mi Regalo
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </div>
     </div>
   </a>
@@ -2988,25 +3013,41 @@
     });
   })();
 
-  // ── Video Filosofía: Bucle cinematográfico continuo y fluido ──
+  // ── Video Filosofía: Bucle cinematográfico continuo de 5.2s (evita corte interno del archivo) ──
   (function(){
     const v = document.getElementById('filo-video') || document.querySelector('.filo-video');
     if(!v) return;
 
-    // Disolución suave milisegundos antes del final para que el bucle fluya como comercial continuo
-    let isFading = false;
-    v.addEventListener('timeupdate', () => {
-      if(!v.duration || isFading) return;
-      const timeLeft = v.duration - v.currentTime;
-      if(timeLeft <= 0.35){
-        isFading = true;
-        v.style.transition = 'opacity 0.3s ease';
-        v.style.opacity = '0.75';
+    const LOOP_POINT = 5.2; // La toma estética limpia del frasco con pétalos
+    let isResetting = false;
+
+    function checkLoop(){
+      if(isResetting) return;
+      if(v.currentTime >= LOOP_POINT){
+        isResetting = true;
+        v.style.transition = 'opacity 0.25s ease';
+        v.style.opacity = '0.78';
         setTimeout(() => {
+          v.currentTime = 0;
           v.style.opacity = '1';
-          setTimeout(() => { isFading = false; }, 400);
-        }, 300);
+          setTimeout(() => { isResetting = false; }, 300);
+        }, 220);
       }
+    }
+
+    if('requestVideoFrameCallback' in HTMLVideoElement.prototype){
+      const onFrame = () => {
+        checkLoop();
+        v.requestVideoFrameCallback(onFrame);
+      };
+      v.requestVideoFrameCallback(onFrame);
+    } else {
+      v.addEventListener('timeupdate', checkLoop);
+    }
+
+    v.addEventListener('ended', () => {
+      v.currentTime = 0;
+      v.play().catch(()=>{});
     });
 
     const tryPlay = () => {
