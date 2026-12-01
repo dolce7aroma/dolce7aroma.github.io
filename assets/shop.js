@@ -756,8 +756,7 @@ function openWhatsAppDirect(phone, text) {
         <div class="da-cart-foot" id="da-cart-foot"></div>
       </aside>
       <div class="da-toast" id="da-toast"></div>
-      <a href="#" class="da-gift-float" id="da-gift-float" aria-label="Arma tu regalo">
-        <span class="da-gift-float-label"><span class="da-gift-sparkle">🎁</span>Arma tu regalo</span>
+      <a href="#" class="da-gift-float" id="da-gift-float" aria-label="Arma tu regalo" title="Arma tu regalo">
         <span class="da-gift-float-icon">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f6f4ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 12 20 22 4 22 4 12"></polyline>

@@ -429,18 +429,17 @@
     cursor:pointer !important;
   }
   .card .img img, .card-uniform .image img{
-    width:100% !important;
-    height:100% !important;
-    object-fit:contain !important;
-    padding:14px 14px 18px !important;
-    box-sizing:border-box !important;
+      width:100% !important;
+      height:100% !important;
+      object-fit:cover !important;
+      padding:0 !important;
+      box-sizing:border-box !important;
+      transform:scale(2.2) !important;
+      transform-origin:10% 19% !important;
     filter:drop-shadow(0 10px 12px rgba(44,33,53,0.12)) !important;
     transition:transform .5s cubic-bezier(.2,.8,.2,1), filter .35s ease !important;
   }
-  .card:hover .img img, .card-uniform:hover .image img{
-    transform:scale(1.05) translateY(-3px) !important;
-    filter:drop-shadow(0 16px 20px rgba(44,33,53,0.18)) !important;
-  }
+  .card:hover .img img, .card-uniform:hover .image img{transform:scale(2.32) !important;}
 
   /* Overlay flotante "Explorar aroma" en hover */
   .card-quick-view-overlay{
@@ -2590,7 +2589,7 @@
 </footer>
 
 <script src="assets/site-modals.js?v=20261127_v30"></script>
-<script src="assets/shop.js?v=20261201_v34"></script>
+<script src="assets/shop.js?v=20261201_v35"></script>
 <script>
   // ── Render perfumes destacados (featured:true) usando el catálogo compartido ──
   const FAMILY_LABEL_HOME = {floral:'Floral',oriental:'Oriental',amaderado:'Amaderado',citrico:'Cítrico',chipre:'Chipre',aromatico:'Aromático',frutal:'Frutal'};
@@ -3150,25 +3149,37 @@
     });
   })();
 
-  // ── Video Filosofía: Bucle cinematográfico continuo de 5.2s (evita corte interno del archivo) ──
+  // ── Video Filosofía: Bucle continuo a partir del segundo 10 ──
   (function(){
     const v = document.getElementById('filo-video') || document.querySelector('.filo-video');
     if(!v) return;
 
-    const LOOP_POINT = 5.2; // La toma estética limpia del frasco con pétalos
+    const LOOP_START = 10;
     let isResetting = false;
+
+    function seekToStart(){
+      try {
+        if(v.readyState >= 1 && v.duration > LOOP_START && v.currentTime < LOOP_START - 0.2){
+          v.currentTime = LOOP_START;
+        }
+      } catch(e){}
+    }
+
+    v.addEventListener('loadedmetadata', seekToStart);
+    v.addEventListener('play', seekToStart);
+    if(v.readyState >= 1) seekToStart();
 
     function checkLoop(){
       if(isResetting) return;
-      if(v.currentTime >= LOOP_POINT){
+      if(v.duration && v.duration > LOOP_START + 0.5 && v.currentTime >= v.duration - 0.2){
         isResetting = true;
-        v.style.transition = 'opacity 0.25s ease';
-        v.style.opacity = '0.78';
+        v.style.transition = 'opacity 0.22s ease';
+        v.style.opacity = '0.82';
         setTimeout(() => {
-          v.currentTime = 0;
+          v.currentTime = LOOP_START;
           v.style.opacity = '1';
-          setTimeout(() => { isResetting = false; }, 300);
-        }, 220);
+          setTimeout(() => { isResetting = false; }, 280);
+        }, 180);
       }
     }
 
@@ -3183,7 +3194,7 @@
     }
 
     v.addEventListener('ended', () => {
-      v.currentTime = 0;
+      v.currentTime = LOOP_START;
       v.play().catch(()=>{});
     });
 

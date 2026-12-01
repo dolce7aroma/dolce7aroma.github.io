@@ -293,18 +293,17 @@
     cursor:pointer !important;
   }
   .card .img img, .card-uniform .image img{
-    width:100% !important;
-    height:100% !important;
-    object-fit:contain !important;
-    padding:14px 14px 18px !important;
-    box-sizing:border-box !important;
+      width:100% !important;
+      height:100% !important;
+      object-fit:cover !important;
+      padding:0 !important;
+      box-sizing:border-box !important;
+      transform:scale(2.2) !important;
+      transform-origin:10% 19% !important;
     filter:drop-shadow(0 10px 12px rgba(44,33,53,0.12)) !important;
     transition:transform .5s cubic-bezier(.2,.8,.2,1), filter .35s ease !important;
   }
-  .card:hover .img img, .card-uniform:hover .image img{
-    transform:scale(1.05) translateY(-3px) !important;
-    filter:drop-shadow(0 16px 20px rgba(44,33,53,0.18)) !important;
-  }
+  .card:hover .img img, .card-uniform:hover .image img{transform:scale(2.32) !important;}
 
   /* Overlay flotante "Explorar aroma" en hover */
   .card-quick-view-overlay{
@@ -979,7 +978,7 @@
 </footer>
 
 <script src="assets/site-modals.js?v=20261127_v30"></script>
-<script src="assets/shop.js?v=20261201_v34"></script>
+<script src="assets/shop.js?v=20261201_v35"></script>
 <script>
 const FAMILY_LABEL = {floral:'Floral', oriental:'Oriental', amaderado:'Amaderado', citrico:'Cítrico', chipre:'Chipre', aromatico:'Aromático', frutal:'Frutal'};
 const TAG_LABEL = {'mas-vendido':'Más vendido','nuevo':'Nuevo','edicion-limitada':'Edición limitada','agotado':'Agotado'};
