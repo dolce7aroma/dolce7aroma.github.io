@@ -2609,6 +2609,11 @@ Quedo a la espera de sus datos de Yape para transferir y coordinar la entrega. Â
       injectCSS();
       injectChrome();
       await Promise.all([loadCatalog(), loadZonas(), loadPago()]);
+      const filoCountEl = document.getElementById('filo-catalog-count');
+      if (filoCountEl && catalog.length) {
+        const inStockCount = catalog.filter(p => (p.sizes || []).some(s => s.stock > 0 && s.price)).length;
+        filoCountEl.textContent = String(inStockCount || catalog.length);
+      }
       loadCart();
       refreshBadges();
       document.querySelectorAll('[data-cart-open]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openCart(); }));
