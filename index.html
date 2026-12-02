@@ -2134,8 +2134,7 @@
   <div class="filo-grid">
     <div class="filo-img filo-img-photo">
       <video id="filo-video" class="filo-photo filo-video" autoplay muted loop playsinline poster="assets/filosofia-bottle.jpg">
-        <source src="assets/Filosofia.mp4" type="video/mp4" />
-        <source src="assets/filosofia.mp4" type="video/mp4" />
+        <source src="assets/Filosofia.new.mp4?v=20261202_1" type="video/mp4" />
         <img class="filo-photo" src="assets/filosofia-bottle.jpg" alt="Frasco Dolce7Aroma" loading="lazy" />
       </video>
       <span class="filo-tag"><span class="line"></span> Perfumería fina · Lima</span>
@@ -3149,64 +3148,11 @@
     });
   })();
 
-  // ── Video Filosofía: Bucle continuo a partir del segundo 10 ──
+  // ── Video Filosofía: Reproducción limpia nativa con Filosofia.new.mp4 ──
   (function(){
     const v = document.getElementById('filo-video') || document.querySelector('.filo-video');
     if(!v) return;
-
-    const LOOP_START = 10;
-    let isResetting = false;
-
-    function seekToStart(){
-      try {
-        if(v.readyState >= 1 && v.duration > LOOP_START && v.currentTime < LOOP_START - 0.2){
-          v.currentTime = LOOP_START;
-        }
-      } catch(e){}
-    }
-
-    v.addEventListener('loadedmetadata', seekToStart);
-    v.addEventListener('play', seekToStart);
-    if(v.readyState >= 1) seekToStart();
-
-    function checkLoop(){
-      if(isResetting) return;
-      if(v.duration && v.duration > LOOP_START + 0.5 && v.currentTime >= v.duration - 0.2){
-        isResetting = true;
-        v.style.transition = 'opacity 0.22s ease';
-        v.style.opacity = '0.82';
-        setTimeout(() => {
-          v.currentTime = LOOP_START;
-          v.style.opacity = '1';
-          setTimeout(() => { isResetting = false; }, 280);
-        }, 180);
-      }
-    }
-
-    if('requestVideoFrameCallback' in HTMLVideoElement.prototype){
-      const onFrame = () => {
-        checkLoop();
-        v.requestVideoFrameCallback(onFrame);
-      };
-      v.requestVideoFrameCallback(onFrame);
-    } else {
-      v.addEventListener('timeupdate', checkLoop);
-    }
-
-    v.addEventListener('ended', () => {
-      v.currentTime = LOOP_START;
-      v.play().catch(()=>{});
-    });
-
-    const tryPlay = () => {
-      if(v.paused){
-        v.muted = true;
-        v.play().catch(()=>{});
-      }
-    };
-    ['touchstart', 'click', 'scroll'].forEach(evt => {
-      window.addEventListener(evt, tryPlay, {once:true, passive:true});
-    });
+    v.play().catch(()=>{});
   })();
 </script>
 <!-- INICIO MODAL (mobile menu) -->
