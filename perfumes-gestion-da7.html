@@ -381,6 +381,7 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
   // en el HTML). Es lo que se manda al Worker para autenticar — así, aunque alguien vea el código
   // fuente y copie ADMIN_PASSWORD_HASH, no puede publicar nada sin conocer la contraseña real.
   let adminAuthKey = null;
+  try { adminAuthKey = sessionStorage.getItem('da_admin_pwd') || null; } catch(e){}
   async function sha256(s){
     const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
     return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -3709,6 +3710,20 @@ function getEmptyRealDashboard(days = 7) {
     market: { topSearchedPeru: [], opportunityAlerts: [], peakHoursPeru: [], recommendedKeywords: [] }
   };
 }
+
+// ─── Cambio de sub-pestañas del Dashboard Ejecutivo ───
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.dash-subtab[data-dash-tab]');
+  if (!btn) return;
+  const target = btn.dataset.dashTab;
+  document.querySelectorAll('.dash-subtab').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.dash-panel').forEach(panel => {
+    panel.style.display = (panel.id === 'panel-' + target) ? 'block' : 'none';
+  });
+  if (target === 'inventario' && typeof renderDashboard === 'function') {
+    renderDashboard();
+  }
+});
 </script>
 </body>
 </html>
