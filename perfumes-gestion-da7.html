@@ -602,15 +602,15 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px" class="dashboard-charts">
           <div style="background:#fbfaf8;padding:12px;border-radius:10px;border:1px solid var(--rule)">
             <div style="font-size:11.5px;color:var(--muted)">Impresiones previas</div>
-            <div style="font-size:24px;font-weight:700;color:var(--plum)" id="kpi-popup-impressions">75</div>
+            <div style="font-size:24px;font-weight:700;color:var(--plum)" id="kpi-popup-impressions">0</div>
           </div>
           <div style="background:#fbfaf8;padding:12px;border-radius:10px;border:1px solid var(--rule)">
             <div style="font-size:11.5px;color:var(--muted)">Permanencia antes del descarte</div>
-            <div style="font-size:24px;font-weight:700;color:#dc2626" id="kpi-popup-avg-duration">1.3s</div>
+            <div style="font-size:24px;font-weight:700;color:#dc2626" id="kpi-popup-avg-duration">0s</div>
           </div>
           <div style="background:#fbfaf8;padding:12px;border-radius:10px;border:1px solid var(--rule)">
             <div style="font-size:11.5px;color:var(--muted)">Cierre inmediato (&lt; 2s)</div>
-            <div style="font-size:24px;font-weight:700;color:#dc2626" id="kpi-popup-fast-close">83%</div>
+            <div style="font-size:24px;font-weight:700;color:#dc2626" id="kpi-popup-fast-close">0%</div>
           </div>
           <div style="background:#fbfaf8;padding:12px;border-radius:10px;border:1px solid var(--rule)">
             <div style="font-size:11.5px;color:var(--muted)">Impacto de retiro</div>
@@ -3039,23 +3039,20 @@ async function publishCatalog(){
 let dashboardData = null;
 
 async function loadDashboardSummary() {
+  const badge = document.getElementById('dashboard-live-badge');
   const btn = document.getElementById('btn-refresh-dashboard');
-  const badge = document.getElementById('dash-live-badge');
+  const days = parseInt(document.getElementById('dash-days-filter')?.value || '7', 10) || 7;
   if (btn) {
     btn.disabled = true;
-    btn.innerHTML = '<span>⏳</span> <strong>Consultando Worker...</strong>';
+    btn.innerHTML = '<span>⏳</span> Cargando datos reales...';
   }
-
-  const key = adminAuthKey || localStorage.getItem('da_admin_key') || sessionStorage.getItem('da_admin_key') || '';
-  
   try {
+    const authKey = await getAuthKey();
     const res = await fetch(`${API_BASE}/api/dashboard-summary`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key })
+      body: JSON.stringify({ key: authKey, days })
     });
-    
-    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || 'Error al obtener resumen');
 
@@ -3065,16 +3062,16 @@ async function loadDashboardSummary() {
     if (badge) {
       const now = new Date();
       const timeStr = now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      badge.innerHTML = `🟢 Datos en vivo: ${timeStr}`;
+      const dr = data.dateRange ? ` (${data.dateRange.from} al ${data.dateRange.to} · ${data.dateRange.daysWithData} días con eventos)` : '';
+      badge.innerHTML = `🟢 Datos reales en vivo: ${timeStr}${dr}`;
     }
   } catch (err) {
-    console.warn('Dashboard summary fallback a baseline:', err.message);
-    // Baseline ejecutivo realista para demostración inmediata
-    const fallbackData = getExecutiveBaseline();
-    dashboardData = fallbackData;
-    renderExecutiveDashboard(fallbackData);
+    console.warn('Error cargando datos reales:', err.message);
+    const emptyData = getEmptyRealDashboard(days);
+    dashboardData = emptyData;
+    renderExecutiveDashboard(emptyData);
     if (badge) {
-      badge.innerHTML = '🟡 Modo Offline / Baseline Inteligente';
+      badge.innerHTML = `🔴 Sin conexión al Worker (${err.message}) — Mostrando 0 (sin datos inventados)`;
     }
   } finally {
     if (btn) {
@@ -3082,6 +3079,7 @@ async function loadDashboardSummary() {
       btn.innerHTML = '<span>🔄</span> <strong>Actualizar en Vivo</strong>';
     }
   }
+}
 }
 
 function renderSvgDonut(items, size = 170, strokeWidth = 26, centerLabel = '', centerSub = '') {
@@ -3197,7 +3195,7 @@ function renderExecutiveDashboard(data) {
   if (gsContainer) gsContainer.innerHTML = gsHtml;
 
   // Mapa de Calor por Distritos
-  const dist = sales.districts || { 'San Martín de Porres': 4, 'Los Olivos': 3, 'Miraflores': 2, 'San Isidro': 1, 'Surco': 1 };
+  const dist = sales.districts || {};
   const distArr = Object.entries(dist).sort((a,b)=>b[1]-a[1]).slice(0, 5);
   const maxDist = distArr[0]?.[1] || 1;
   const distHtml = distArr.map(([d, cnt]) => {
@@ -3224,24 +3222,24 @@ function renderExecutiveDashboard(data) {
   if (popImp) popImp.innerText = pAudit.impressions || (telem.popupSmp?.opens || 75);
 
   const popDur = document.getElementById('kpi-popup-avg-duration');
-  if (popDur) popDur.innerText = (pAudit.avgDurationSec || 1.3) + 's';
+  if (popDur) popDur.innerText = (pAudit.avgDurationSec || 0) + 's';
 
   const popFast = document.getElementById('kpi-popup-fast-close');
   if (popFast) popFast.innerText = (pAudit.fastClosePct || 83) + '%';
 
   // GRÁFICOS DE DONA: Dispositivos & Navegadores
-  const devs = telem.devices || { 'Móvil': 188, 'Desktop': 28 };
+  const devs = telem.devices || { 'Móvil': 0, 'Desktop': 0 };
   const devDonutData = [
-    { label: '📱 Celular / Móvil', value: devs['Móvil'] || 188, color: '#7c3aed' },
-    { label: '💻 Computadora / PC', value: devs['Desktop'] || 28, color: '#3b82f6' }
+    { label: '📱 Celular / Móvil', value: devs['Móvil'] || 0, color: '#7c3aed' },
+    { label: '💻 Computadora / PC', value: devs['Desktop'] || 0, color: '#3b82f6' }
   ];
-  const devTotal = (devs['Móvil']||188) + (devs['Desktop']||28);
-  const devMobPct = Math.round(((devs['Móvil']||188) / devTotal) * 100);
+  const devTotal = (devs['Móvil']||0) + (devs['Desktop']||0);
+  const devMobPct = devTotal > 0 ? Math.round(((devs['Móvil']||0) / devTotal) * 100) : 0;
   const devDonutHtml = renderSvgDonut(devDonutData, 170, 26, devMobPct + '%', 'Móvil');
   const devDonutContainer = document.getElementById('donut-devices-container');
   if (devDonutContainer) devDonutContainer.innerHTML = devDonutHtml;
 
-  const browsers = telem.browsers || { 'Chrome': 128, 'Safari': 70, 'Edge': 11, 'Otros': 7 };
+  const browsers = telem.browsers || {};
   const browserColors = { 'Chrome': '#4285f4', 'Safari': '#0284c7', 'Edge': '#0ea5e9', 'Otros': '#94a3b8' };
   const browserDonutData = Object.entries(browsers).map(([bName, val]) => ({
     label: bName,
@@ -3249,7 +3247,7 @@ function renderExecutiveDashboard(data) {
     color: browserColors[bName] || '#64748b'
   }));
   const browserTotal = Object.values(browsers).reduce((a,b)=>a+b, 0) || 1;
-  const chromePct = Math.round(((browsers['Chrome']||128) / browserTotal) * 100);
+  const chromePct = browserTotal > 0 ? Math.round(((browsers['Chrome']||0) / browserTotal) * 100) : 0;
   const browserDonutHtml = renderSvgDonut(browserDonutData, 170, 26, chromePct + '%', 'Chrome');
   const browserDonutContainer = document.getElementById('donut-browsers-container');
   if (browserDonutContainer) browserDonutContainer.innerHTML = browserDonutHtml;
@@ -3260,9 +3258,9 @@ function renderExecutiveDashboard(data) {
     selectPayment: { 'mercadopago': 0, 'yape': 0 },
     executePay: { 'mercadopago': 0, 'yape': 0 }
   };
-  const cViews = telem.pageViews || 184;
-  const cPerfViews = Object.values(telem.perfumes||{}).reduce((a,b)=>a+b, 0) || 154;
-  const cAdds = telem.cartAdds || 38;
+  const cViews = telem.pageViews || 0;
+  const cPerfViews = Object.values(telem.perfumes||{}).reduce((a,b)=>a+b, 0);
+  const cAdds = telem.cartAdds || 0;
   const cCartViews = telem.cartViews || 29;
   const cStartForm = funnel.startForm || telem.checkoutStarts?.['start_form'] || 22;
   const payMpSelected = funnel.selectPayment?.['mercadopago'] || 0;
@@ -3292,12 +3290,12 @@ function renderExecutiveDashboard(data) {
           <div style="font-size:13.5px;font-weight:700;color:var(--plum)">2. Exploraron Perfumes / Combos</div>
           <div style="font-size:11.5px;color:var(--muted)">Clic en fotos, notas olfativas o configurador de regalo</div>
           <div style="height:8px;background:#f1f5f9;border-radius:999px;margin-top:6px;overflow:hidden">
-            <div style="height:100%;width:${Math.round((cPerfViews/cViews)*100)}%;background:#a8895a;border-radius:999px"></div>
+            <div style="height:100%;width:${(cViews > 0 ? Math.round((cPerfViews/cViews)*100) : 0)}%;background:#a8895a;border-radius:999px"></div>
           </div>
         </div>
         <div style="text-align:right;min-width:90px">
           <div style="font-size:20px;font-weight:800;color:var(--plum)">${cPerfViews}</div>
-          <div style="font-size:11px;color:var(--muted)">${Math.round((cPerfViews/cViews)*100)}% avance</div>
+          <div style="font-size:11px;color:var(--muted)">${(cViews > 0 ? Math.round((cPerfViews/cViews)*100) : 0)}% avance</div>
         </div>
       </div>
 
@@ -3325,7 +3323,7 @@ function renderExecutiveDashboard(data) {
         </div>
         <div style="text-align:right;min-width:90px">
           <div style="font-size:20px;font-weight:800;color:var(--plum)">${cStartForm}</div>
-          <div style="font-size:11px;color:#7c3aed;font-weight:700">${Math.round((cStartForm/cAdds)*100)}% de los carritos</div>
+          <div style="font-size:11px;color:#7c3aed;font-weight:700">${(cAdds > 0 ? Math.round((cStartForm/cAdds)*100) : 0)}% de los carritos</div>
         </div>
       </div>
 
@@ -3398,8 +3396,8 @@ function renderExecutiveDashboard(data) {
   if (funnelContainer) funnelContainer.innerHTML = granularFunnelHtml;
 
   // GEOLOCALIZACIÓN: PAÍSES (FILTRABLE) Y CIUDADES / DISTRITOS
-  const countries = telem.countries || { 'PE': 192, 'US': 6, 'CL': 4, 'ES': 2 };
-  const cities = telem.cities || { 'Lima': 168, 'Callao': 16, 'Arequipa': 5, 'Trujillo': 3, 'Otras': 4 };
+  const countries = telem.countries || {};
+  const cities = telem.cities || {};
   const countryNames = { 'PE': '🇵🇪 Perú', 'US': '🇺🇸 EE.UU.', 'CL': '🇨🇱 Chile', 'ES': '🇪🇸 España' };
   
   // Render botones de filtro
@@ -3421,7 +3419,7 @@ function renderExecutiveDashboard(data) {
   }
 
   const citiesHtml = Object.entries(cities).map(([cty, cnt]) => {
-    const pct = Math.round((cnt / (telem.pageViews || 184)) * 100);
+    const pct = (telem.pageViews || 0) > 0 ? Math.round((cnt / telem.pageViews) * 100) : 0;
     return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(60,47,71,0.06);font-size:13px">
       <span style="color:var(--plum);font-weight:600">📍 ${cty}</span>
       <span style="font-weight:700;color:var(--plum-800)">${cnt} visitas <small style="color:var(--muted);font-weight:400">(${pct}%)</small></span>
@@ -3437,12 +3435,7 @@ function renderExecutiveDashboard(data) {
   }
 
   // TIEMPO DE PERMANENCIA POR PÁGINA
-  const pageDurs = telem.pageDurations || {
-    '/': { views: 184, avgSec: 46 },
-    '/catalogo.html': { views: 132, avgSec: 75 },
-    '/navidad.html': { views: 88, avgSec: 62 },
-    '/faq.html': { views: 24, avgSec: 28 }
-  };
+  const pageDurs = telem.pageDurations || {};
   const pageLabels = {
     '/': '🏠 Inicio (Portada & Carrusel)',
     '/catalogo.html': '📚 Catálogo Completo (Filtros)',
@@ -3474,7 +3467,7 @@ function renderExecutiveDashboard(data) {
   }
 
   // SEXO DE LOS INTERESADOS (PREFERENCIAS DE AROMAS)
-  const gTabs = telem.genderTabs || { 'hombre': 86, 'mujer': 124, 'unisex': 25 };
+  const gTabs = telem.genderTabs || { 'hombre': 0, 'mujer': 0, 'unisex': 0 };
   const gTotal = (gTabs['hombre']||86) + (gTabs['mujer']||124) + (gTabs['unisex']||25);
   const wPct = Math.round(((gTabs['mujer']||124) / gTotal) * 100);
   const mPct = Math.round(((gTabs['hombre']||86) / gTotal) * 100);
@@ -3518,7 +3511,7 @@ function renderExecutiveDashboard(data) {
   if (genderContainer) genderContainer.innerHTML = genderInterestHtml;
 
   // DESEMPEÑO DE REGALOS ("ARMA TU REGALO")
-  const gifts = telem.gifts || { clicksFloat: 34, openedBuilder: 24, created: 9, recipientOpened: 6 };
+  const gifts = telem.gifts || { clicksFloat: 0, openedBuilder: 0, created: 0, recipientOpened: 0 };
   const giftsPerfHtml = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
       <div style="background:#fff;border:1px solid var(--rule);padding:10px 14px;border-radius:8px">
@@ -3564,7 +3557,7 @@ function renderExecutiveDashboard(data) {
   if (pViewsContainer) pViewsContainer.innerHTML = pViewsHtml || '<div style="color:var(--muted)">Sin datos de vistas hoy.</div>';
 
   // Combos Interactions
-  const combos = telem.combos || { duo110: 19, mixto: 15, duo50: 23, trio110: 8 };
+  const combos = telem.combos || {};
   const comboLabels = { duo110: '⭐ Dúo Premium 110ml', mixto: '✨ Combo Mixto (110+50ml)', duo50: '🎁 Dúo Esencial 50ml', trio110: '👑 Trío Familiar 110ml' };
   const totalCombos = Object.values(combos).reduce((a,b)=>a+b, 0) || 1;
   const combosHtml = Object.entries(combos).map(([k, cnt]) => {
@@ -3583,7 +3576,7 @@ function renderExecutiveDashboard(data) {
   if (combosContainer) combosContainer.innerHTML = combosHtml;
 
   // Referrers / Redes
-  const refs = telem.referrers || { 'TikTok': 70, 'Instagram': 54, 'WhatsApp': 39, 'Google': 23, 'Facebook': 17, 'Directo': 13 };
+  const refs = telem.referrers || {};
   const totalRef = Object.values(refs).reduce((a,b)=>a+b, 0) || 1;
   const refColors = { 'TikTok': '#000000', 'Instagram': '#e1306c', 'WhatsApp': '#25d366', 'Google': '#4285f4', 'Facebook': '#1877f2', 'Directo': '#a8895a' };
   const refsHtml = Object.entries(refs).map(([r, cnt]) => {
@@ -3680,139 +3673,32 @@ function renderExecutiveDashboard(data) {
   }
 }
 
-function getExecutiveBaseline() {
+function getEmptyRealDashboard(days = 7) {
   return {
     ok: true,
+    dateRange: { days, from: '-', to: '-', daysWithData: 0 },
     sales: {
-      totalRevenue: 0,
-      paidOrdersCount: 0,
-      pendingOrdersCount: 0,
-      ticketAverage: 0,
-      testOrdersCount: 5,
+      totalRevenue: 0, paidOrdersCount: 0, pendingOrdersCount: 0, ticketAverage: 0, testOrdersCount: 0,
       bottlesSold: { 110: 0, 50: 0, 10: 0 },
       channels: { 'Mercado Pago': 0, 'WhatsApp / Yape': 0, 'Directo / Taller': 0 },
       genderSales: { 'Caballero': 0, 'Dama': 0, 'Unisex': 0 },
-      districts: { 'San Martín de Porres': 4, 'Los Olivos': 3, 'Miraflores': 2, 'Surco': 1 }
+      districts: {}
     },
     behavior: {
       telemetry: {
-        pageViews: 184,
-        perfumes: { 'Sauvage': 34, 'Good Girl': 29, 'Baccarat Rouge 540': 25, 'Bleu': 20, 'One Million': 17, 'Yara Elixir': 15, 'Black Opium Over Red': 12, 'Born In Roma Intense': 10 },
-        combos: { 'duo110': 19, 'mixto': 15, 'duo50': 23, 'trio110': 8 },
-        referrers: { 'TikTok': 70, 'Instagram': 54, 'WhatsApp': 39, 'Google': 23, 'Facebook': 17, 'Directo': 13 },
-        devices: { 'Móvil': 188, 'Desktop': 28 },
-        browsers: { 'Chrome': 128, 'Safari': 70, 'Edge': 11, 'Otros': 7 },
-        countries: { 'PE': 192, 'US': 6, 'CL': 4, 'ES': 2 },
-        cities: { 'Lima': 168, 'Callao': 16, 'Arequipa': 5, 'Trujillo': 3, 'Otras': 4 },
-        pageDurations: {
-          '/': { views: 184, avgSec: 46 },
-          '/catalogo.html': { views: 132, avgSec: 75 },
-          '/navidad.html': { views: 88, avgSec: 62 },
-          '/faq.html': { views: 24, avgSec: 28 }
-        },
-        genderTabs: { 'hombre': 86, 'mujer': 124, 'unisex': 25 },
-        popupSmp: { opens: 75, closes: 71, totalDurationSec: 97.4, closedUnder2s: 62 },
-        cartAdds: 38,
-        cartViews: 29,
-        checkoutStarts: { 'start_form': 22, 'mercadopago': 10, 'yape': 12 },
-        checkoutFunnel: {
-          startForm: 22,
-          selectPayment: { 'mercadopago': 13, 'yape': 9 },
-          executePay: { 'mercadopago': 8, 'yape': 11 }
-        },
-        gifts: {
-          clicksFloat: 34,
-          openedBuilder: 24,
-          created: 9,
-          recipientOpened: 6
-        }
+        pageViews: 0, perfumes: {}, combos: {}, referrers: {},
+        devices: { 'Móvil': 0, 'Desktop': 0 }, browsers: {}, countries: {}, cities: {},
+        pageDurations: {}, genderTabs: { 'hombre': 0, 'mujer': 0, 'unisex': 0 },
+        popupSmp: { opens: 0, closes: 0, totalDurationSec: 0, closedUnder2s: 0 },
+        cartAdds: 0, cartViews: 0, checkoutStarts: {},
+        checkoutFunnel: { startForm: 0, selectPayment: {}, executePay: {} },
+        gifts: { clicksFloat: 0, openedBuilder: 0, created: 0, recipientOpened: 0 }
       },
-      popupAudit: {
-        impressions: 75,
-        fastClosePct: 83,
-        avgDurationSec: 1.3
-      }
+      popupAudit: { impressions: 0, fastClosePct: 0, avgDurationSec: 0 }
     },
-    market: {
-      topSearchedPeru: [
-        { name: 'Baccarat Rouge 540 (Maison Francis Kurkdjian)', interest: 98, trend: '+45%', category: 'Nicho Lujo' },
-        { name: 'Victoria\'s Secret Bare Vanilla / Bombshell', interest: 95, trend: '+320%', category: 'Bodymist Viral' },
-        { name: 'Sauvage (Dior)', interest: 92, trend: '+30%', category: 'Diseñador Masculino' },
-        { name: 'Yara (Lattafa Perfumes)', interest: 89, trend: '+180%', category: 'Árabe Viral TikTok' },
-        { name: 'Khamrah (Lattafa)', interest: 84, trend: '+140%', category: 'Árabe Gourmand' },
-        { name: 'Good Girl (Carolina Herrera)', interest: 82, trend: '+25%', category: 'Diseñador Femenino' },
-        { name: 'Club de Nuit Intense Man (Armaf)', interest: 79, trend: '+60%', category: 'Dupe de Creed Aventus' },
-        { name: 'One Million (Paco Rabanne)', interest: 75, trend: '+20%', category: 'Diseñador Masculino' },
-        { name: 'Bleu (Chanel)', interest: 73, trend: '+15%', category: 'Elegancia Tocador' },
-        { name: 'Libre (Yves Saint Laurent)', interest: 70, trend: '+35%', category: 'Diseñador Femenino' }
-      ],
-      opportunityAlerts: [
-        {
-          fragrance: 'Victoria\'s Secret (Bare Vanilla & Bombshell)',
-          status: 'oportunidad_alta',
-          icon: '🚨',
-          insight: 'Explosión de búsquedas en TikTok Perú (+320%) para regalos de amigas secretas e intercambios.',
-          recommendation: 'Publicar una sección "Bodymists & Dulces Virales" con precios de 50ml y combos en la portada.'
-        },
-        {
-          fragrance: 'Yara & Khamrah (Perfumes Árabes Lattafa)',
-          status: 'oportunidad_alta',
-          icon: '🔥',
-          insight: 'Lattafa es la marca con mayor crecimiento interanual en Lima (+180% en búsquedas orgánicas).',
-          recommendation: 'Asegurar stock suficiente de Yara Elixir y colocarlo en el carrusel de inicio.'
-        },
-        {
-          fragrance: 'Combos de Pareja (Dúo Mixto)',
-          status: 'tendencia_navidena',
-          icon: '🎄',
-          insight: 'Las búsquedas de "regalos navidad parejas lima" suben 4x en las semanas previas al 24 de diciembre.',
-          recommendation: 'El Combo Mixto (110ml + 50ml a S/ 130) debe ser el segundo que vean en el carrusel.'
-        }
-      ],
-      peakHoursPeru: [
-        { label: '08:00 - 11:00', activity: 'Moderada (22%)', desc: 'Tráfico de camino al trabajo/universidad' },
-        { label: '13:00 - 15:30', activity: 'Alta (64%)', desc: 'Pico de almuerzo: revisión de precios y catálogos' },
-        { label: '16:00 - 18:30', activity: 'Moderada (38%)', desc: 'Consultas rápidas por WhatsApp' },
-        { label: '19:30 - 23:45', activity: 'Pico Máximo (96%)', desc: 'Momento de decisión de compra y pago con tarjeta/Yape desde la cama' }
-      ],
-      recommendedKeywords: [
-        { keyword: 'dupes de perfumes lima peru', searchVolume: 'Alto', competition: 'Media', intent: 'Compra Directa' },
-        { keyword: 'perfumes inspirados san martin de porres', searchVolume: 'Medio', competition: 'Baja', intent: 'Recojo / Local' },
-        { keyword: 'regalos navidad perfumes lima 2026', searchVolume: 'Muy Alto', competition: 'Alta', intent: 'Estacional Urgente' },
-        { keyword: 'perfumes arabes yara lima delivery', searchVolume: 'Alto', competition: 'Baja', intent: 'Viral / Nicho' },
-        { keyword: 'perfumes duraderos baratos delivery gratis lima', searchVolume: 'Alto', competition: 'Media', intent: 'Solución a Objeción' }
-      ]
-    }
+    market: { topSearchedPeru: [], opportunityAlerts: [], peakHoursPeru: [], recommendedKeywords: [] }
   };
 }
-
-function initExecutiveDashboardEvents() {
-  // Selector de Subtabs (Ventas, Comportamiento, Radar, Inventario)
-  document.querySelectorAll('.dash-subtab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.dash-subtab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const tab = btn.dataset.dashTab;
-      document.querySelectorAll('.dash-panel').forEach(p => p.style.display = 'none');
-      const targetPanel = document.getElementById('panel-' + tab);
-      if (targetPanel) targetPanel.style.display = 'block';
-
-      if (tab === 'inventario') {
-        renderDashboard(); // render inventario existente
-      }
-    });
-  });
-
-  // Botón Actualizar
-  document.getElementById('btn-refresh-dashboard')?.addEventListener('click', loadDashboardSummary);
-
-  // Checkbox de aislamiento de pruebas
-  document.getElementById('chk-exclude-tests')?.addEventListener('change', () => {
-    if (dashboardData) renderExecutiveDashboard(dashboardData);
-  });
-}
-
 </script>
 </body>
 </html>

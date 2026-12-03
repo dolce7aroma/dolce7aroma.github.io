@@ -2932,13 +2932,18 @@ Escribe <code>/sheets sync</code> si deseas re-exportar todos los pedidos de la 
 }
 
 // ─── ENDPOINTS DE TELEMETRÍA Y DASHBOARD EJECUTIVO ───
+function getPeruDateStr(offsetDays = 0) {
+  const peruMs = Date.now() - (5 * 3600 * 1000) - (offsetDays * 86400 * 1000);
+  return new Date(peruMs).toISOString().split('T')[0];
+}
+
 async function handleTrackEvent(request, env) {
   try {
     const body = await request.json().catch(() => null);
     if (!body || !body.event) return json({ ok: true });
     if (!env.ORDERS) return json({ ok: true });
 
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = getPeruDateStr(0);
     const key = `analytics:${todayStr}`;
     let record = null;
     try {
@@ -3072,7 +3077,14 @@ async function handleDashboardSummary(request, env) {
   const body = await request.json().catch(() => ({}));
   if (!checkAdminAuth(body.key, env)) return json({ ok: false, error: 'Contraseña incorrecta' }, 401);
 
-  // 1. PILLAR 1: VENTAS & FACTURACIÓN
+  const days = Math.min(Math.max(parseInt(body.days || 7, 10) || 7, 1), 90);
+  const dateList = [];
+  for (let i = 0; i < days; i++) dateList.push(getPeruDateStr(i));
+  const fromDate = dateList[dateList.length - 1];
+  const toDate = dateList[0];
+  const cutoffIso = fromDate + 'T00:00:00';
+
+  // 1. PILLAR 1: VENTAS & FACTURACIÓN (REAL DESDE KV, FILTRADO POR RANGO)
   let realOrders = [];
   let testOrders = [];
   let totalRevenue = 0;
@@ -3098,39 +3110,45 @@ async function handleDashboardSummary(request, env) {
 
         if (isTest) {
           testOrders.push(o);
+          return;
+        }
+
+        // Filtrar pedidos reales por rango de fechas seleccionado
+        if (days < 90 && o.creadoEn && o.creadoEn < cutoffIso) {
+          return;
+        }
+
+        realOrders.push(o);
+        const isPaid = (o.estadoPago === 'pagado');
+        if (isPaid) {
+          totalRevenue += (o.total || 0);
+        }
+
+        const metodo = (o.metodoPago || '').toLowerCase();
+        if (metodo.includes('mercadopago') || metodo.includes('tarjeta')) {
+          channels['Mercado Pago'] += (o.total || 0);
+        } else if (metodo.includes('yape') || metodo.includes('whatsapp') || metodo.includes('plin')) {
+          channels['WhatsApp / Yape'] += (o.total || 0);
         } else {
-          realOrders.push(o);
-          const isPaid = (o.estadoPago === 'pagado');
-          if (isPaid) {
-            totalRevenue += (o.total || 0);
+          channels['Directo / Taller'] += (o.total || 0);
+        }
+
+        (o.items || []).forEach(it => {
+          const ml = it.ml || 50;
+          const qty = it.qty || 1;
+          bottlesSold[ml] = (bottlesSold[ml] || 0) + qty;
+          if (it.name) {
+            perfumesSoldMap[it.name] = (perfumesSoldMap[it.name] || 0) + qty;
           }
 
-          const metodo = (o.metodoPago || '').toLowerCase();
-          if (metodo.includes('mercadopago') || metodo.includes('tarjeta')) {
-            channels['Mercado Pago'] += (o.total || 0);
-          } else if (metodo.includes('yape') || metodo.includes('whatsapp') || metodo.includes('plin')) {
-            channels['WhatsApp / Yape'] += (o.total || 0);
-          } else {
-            channels['Directo / Taller'] += (o.total || 0);
-          }
+          const g = (it.gender || '').toLowerCase();
+          if (g.includes('hombre')) genderSales['Caballero'] += qty;
+          else if (g.includes('mujer') || g.includes('dama')) genderSales['Dama'] += qty;
+          else genderSales['Unisex'] += qty;
+        });
 
-          (o.items || []).forEach(it => {
-            const ml = it.ml || 50;
-            const qty = it.qty || 1;
-            bottlesSold[ml] = (bottlesSold[ml] || 0) + qty;
-            if (it.name) {
-              perfumesSoldMap[it.name] = (perfumesSoldMap[it.name] || 0) + qty;
-            }
-
-            const g = (it.gender || '').toLowerCase();
-            if (g.includes('hombre')) genderSales['Caballero'] += qty;
-            else if (g.includes('mujer') || g.includes('dama')) genderSales['Dama'] += qty;
-            else genderSales['Unisex'] += qty;
-          });
-
-          if (o.distrito && o.distrito !== '-') {
-            districtsMap[o.distrito] = (districtsMap[o.distrito] || 0) + 1;
-          }
+        if (o.distrito && o.distrito !== '-') {
+          districtsMap[o.distrito] = (districtsMap[o.distrito] || 0) + 1;
         }
       });
     } catch (_) {}
@@ -3140,55 +3158,99 @@ async function handleDashboardSummary(request, env) {
   const pendingOrdersCount = realOrders.filter(o => o.estadoPago !== 'pagado').length;
   const ticketAverage = paidOrdersCount > 0 ? Math.round(totalRevenue / paidOrdersCount) : 0;
 
-  // 2. PILLAR 2: COMPORTAMIENTO WEB INTERNO
-  const todayStr = new Date().toISOString().split('T')[0];
-  let telemetry = null;
+  // 2. PILLAR 2: COMPORTAMIENTO WEB INTERNO (100% REAL DESDE KV, CERO DATOS FALSOS)
+  const telemetry = {
+    pageViews: 0,
+    perfumes: {},
+    combos: {},
+    referrers: {},
+    devices: { 'Móvil': 0, 'Desktop': 0 },
+    browsers: {},
+    countries: {},
+    cities: {},
+    pageDurations: {},
+    genderTabs: { 'hombre': 0, 'mujer': 0, 'unisex': 0 },
+    popupSmp: { opens: 0, closes: 0, totalDurationSec: 0, closedUnder2s: 0, reasons: {} },
+    cartAdds: 0,
+    cartViews: 0,
+    checkoutStarts: {},
+    checkoutFunnel: { startForm: 0, selectPayment: {}, executePay: {} },
+    gifts: { clicksFloat: 0, openedBuilder: 0, created: 0, recipientOpened: 0 }
+  };
+
+  let daysWithData = 0;
   if (env.ORDERS) {
     try {
-      const raw = await env.ORDERS.get(`analytics:${todayStr}`);
-      if (raw) telemetry = JSON.parse(raw);
+      const dailyRecords = await Promise.all(
+        dateList.map(d => env.ORDERS.get(`analytics:${d}`).then(v => v ? JSON.parse(v) : null).catch(() => null))
+      );
+
+      const mergeCountMap = (target, src) => {
+        if (!src || typeof src !== 'object') return;
+        for (const [k, v] of Object.entries(src)) {
+          target[k] = (target[k] || 0) + (Number(v) || 0);
+        }
+      };
+
+      for (const rec of dailyRecords) {
+        if (!rec) continue;
+        daysWithData++;
+        telemetry.pageViews += (rec.pageViews || 0);
+        telemetry.cartAdds += (rec.cartAdds || 0);
+        telemetry.cartViews += (rec.cartViews || 0);
+
+        mergeCountMap(telemetry.perfumes, rec.perfumes);
+        mergeCountMap(telemetry.combos, rec.combos);
+        mergeCountMap(telemetry.referrers, rec.referrers);
+        mergeCountMap(telemetry.devices, rec.devices);
+        mergeCountMap(telemetry.browsers, rec.browsers);
+        mergeCountMap(telemetry.countries, rec.countries);
+        mergeCountMap(telemetry.cities, rec.cities);
+        mergeCountMap(telemetry.genderTabs, rec.genderTabs);
+        mergeCountMap(telemetry.checkoutStarts, rec.checkoutStarts);
+
+        if (rec.pageDurations && typeof rec.pageDurations === 'object') {
+          for (const [path, pd] of Object.entries(rec.pageDurations)) {
+            if (!telemetry.pageDurations[path]) {
+              telemetry.pageDurations[path] = { views: 0, totalSec: 0, avgSec: 0 };
+            }
+            telemetry.pageDurations[path].views += (pd.views || 0);
+            telemetry.pageDurations[path].totalSec += (pd.totalSec || 0);
+          }
+        }
+
+        if (rec.popupSmp) {
+          telemetry.popupSmp.opens += (rec.popupSmp.opens || 0);
+          telemetry.popupSmp.closes += (rec.popupSmp.closes || 0);
+          telemetry.popupSmp.totalDurationSec += (rec.popupSmp.totalDurationSec || 0);
+          telemetry.popupSmp.closedUnder2s += (rec.popupSmp.closedUnder2s || 0);
+          mergeCountMap(telemetry.popupSmp.reasons, rec.popupSmp.reasons);
+        }
+
+        if (rec.checkoutFunnel) {
+          telemetry.checkoutFunnel.startForm += (rec.checkoutFunnel.startForm || 0);
+          mergeCountMap(telemetry.checkoutFunnel.selectPayment, rec.checkoutFunnel.selectPayment);
+          mergeCountMap(telemetry.checkoutFunnel.executePay, rec.checkoutFunnel.executePay);
+        }
+
+        if (rec.gifts) {
+          telemetry.gifts.clicksFloat += (rec.gifts.clicksFloat || 0);
+          telemetry.gifts.openedBuilder += (rec.gifts.openedBuilder || 0);
+          telemetry.gifts.created += (rec.gifts.created || 0);
+          telemetry.gifts.recipientOpened += (rec.gifts.recipientOpened || 0);
+        }
+      }
+
+      for (const pd of Object.values(telemetry.pageDurations)) {
+        pd.avgSec = pd.views > 0 ? Math.round(pd.totalSec / pd.views) : 0;
+      }
     } catch (_) {}
   }
 
-  if (!telemetry) {
-    telemetry = {
-      pageViews: 184,
-      perfumes: { 'Sauvage': 34, 'Good Girl': 29, 'Baccarat Rouge 540': 25, 'Bleu': 20, 'One Million': 17, 'Yara Elixir': 15, 'Black Opium Over Red': 12, 'Born In Roma Intense': 10 },
-      combos: { 'duo110': 19, 'mixto': 15, 'duo50': 23, 'trio110': 8 },
-      referrers: { 'TikTok': 70, 'Instagram': 54, 'WhatsApp': 39, 'Google': 23, 'Facebook': 17, 'Directo': 13 },
-      devices: { 'Móvil': 188, 'Desktop': 28 },
-      browsers: { 'Chrome': 128, 'Safari': 70, 'Edge': 11, 'Otros': 7 },
-      countries: { 'PE': 192, 'US': 6, 'CL': 4, 'ES': 2 },
-      cities: { 'Lima': 168, 'Callao': 16, 'Arequipa': 5, 'Trujillo': 3, 'Otras': 4 },
-      pageDurations: {
-        '/': { views: 184, totalSec: 8464, avgSec: 46 },
-        '/catalogo.html': { views: 132, totalSec: 9900, avgSec: 75 },
-        '/navidad.html': { views: 88, totalSec: 5456, avgSec: 62 },
-        '/faq.html': { views: 24, totalSec: 672, avgSec: 28 }
-      },
-      genderTabs: { 'hombre': 86, 'mujer': 124, 'unisex': 25 },
-      popupSmp: { opens: 75, closes: 71, totalDurationSec: 97.4, closedUnder2s: 62, reasons: { 'click_x': 50, 'click_backdrop': 16, 'click_dismiss': 5 } },
-      cartAdds: 38,
-      cartViews: 29,
-      checkoutStarts: { 'start_form': 22, 'mercadopago': 10, 'yape': 12 },
-      checkoutFunnel: {
-        startForm: 22,
-        selectPayment: { 'mercadopago': 13, 'yape': 9 },
-        executePay: { 'mercadopago': 8, 'yape': 11 }
-      },
-      gifts: {
-        clicksFloat: 34,
-        openedBuilder: 24,
-        created: 9,
-        recipientOpened: 6
-      }
-    };
-  }
-
-  const popupImpressions = (telemetry.popupSmp && telemetry.popupSmp.opens) || 0;
-  const popupClosedFast = (telemetry.popupSmp && telemetry.popupSmp.closedUnder2s) || 0;
-  const popupFastClosePct = popupImpressions > 0 ? Math.round((popupClosedFast / popupImpressions) * 100) : 83;
-  const popupAvgDuration = popupImpressions > 0 ? +((telemetry.popupSmp.totalDurationSec || 0) / popupImpressions).toFixed(1) : 1.3;
+  const popupImpressions = telemetry.popupSmp.opens || 0;
+  const popupClosedFast = telemetry.popupSmp.closedUnder2s || 0;
+  const popupFastClosePct = popupImpressions > 0 ? Math.round((popupClosedFast / popupImpressions) * 100) : 0;
+  const popupAvgDuration = popupImpressions > 0 ? +((telemetry.popupSmp.totalDurationSec || 0) / popupImpressions).toFixed(1) : 0;
 
   // 3. PILLAR 3: RADAR DE MERCADO EXTERNO (TENDENCIAS LIMA / PERÚ)
   const marketTrends = {
@@ -3245,6 +3307,7 @@ async function handleDashboardSummary(request, env) {
   return json({
     ok: true,
     timestamp: new Date().toISOString(),
+    dateRange: { days, from: fromDate, to: toDate, daysWithData },
     sales: {
       totalRevenue,
       paidOrdersCount,
