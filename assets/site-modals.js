@@ -406,5 +406,5 @@
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  window.SiteModals = { open, close, WA, EMAIL, SOCIAL, ICONS };
+  window.SiteModals = { open, close, WA, EMAIL, SOCIAL: REDES, ICONS };
 })();

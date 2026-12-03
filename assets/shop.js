@@ -951,7 +951,7 @@ function openWhatsAppDirect(phone, text) {
   function openCart(){ 
     giftMode = false; renderCart(); 
     document.getElementById('da-bd').classList.add('open'); 
-    document.getElementById('da-cart').classList.add('open');
+    const cartEl = document.getElementById('da-cart'); cartEl.classList.add('open'); cartEl.setAttribute('aria-hidden', 'false');
     trackWorkerEvent('view_cart', { itemsCount: cart.length }); 
     if (cart.length > 0) {
       const offers = computeOffers();
@@ -977,7 +977,7 @@ function openWhatsAppDirect(phone, text) {
     btn.innerHTML = expanded ? ICON_COLLAPSE : ICON_EXPAND;
   }
   function closeCart(){
-    document.getElementById('da-cart')?.classList.remove('open');
+    const cartEl = document.getElementById('da-cart'); if(cartEl){ cartEl.classList.remove('open'); cartEl.setAttribute('aria-hidden', 'true'); }
     if(!document.getElementById('da-modal')?.classList.contains('open')){
       document.getElementById('da-bd')?.classList.remove('open');
     }
@@ -2153,7 +2153,9 @@ Quedo a la espera de sus datos de Yape para transferir y coordinar la entrega. Â
     const referencia = document.getElementById('gof-referencia').value.trim();
     if(!nombre || !telefono || !distrito || !direccion){ showToast('Completa los campos obligatorios'); return; }
     giftDraft = { ...giftDraft, nombre, telefono, distrito, direccion, referencia };
-    const items = giftList.map(g => ({ name: g.name, ml: g.ml, qty: 1, premium: g.premium, subtotal: g.price + (g.premium ? g.premiumPrecio : 0) }));
+    const baseItems = giftList.map(g => ({ id: g.id, name: g.name, ml: g.ml, qty: 1, premium: g.premium, subtotal: g.price + (g.premium ? g.premiumPrecio : 0) }));
+    const extraItems = giftExtras.map(e => ({ id: `extra_${e.id}`, name: `ðŸŽ Extra: ${e.nombre}`, isExtra: true, ml: '-', qty: 1, premium: false, subtotal: e.precio }));
+    const items = [...baseItems, ...extraItems];
     const total = items.reduce((s,it)=>s+it.subtotal, 0);
     const btn = document.getElementById('da-gift-submit');
     if(btn){ btn.disabled = true; btn.textContent = 'Enviando...'; }
@@ -2205,7 +2207,7 @@ Quedo a la espera de sus datos de Yape para transferir y coordinar la entrega. Â
       giftStep = 'pagar'; // el pago es obligatorio antes de compartir el link
       renderCart();
     }catch(e){
-      showToast('No se pudo generar el link de regalo. Intenta de nuevo.');
+      showToast(e?.message || 'No se pudo generar el link de regalo. Intenta de nuevo.');
       if(btn){ btn.disabled = false; btn.textContent = 'Generar link de regalo'; }
     }
   }
